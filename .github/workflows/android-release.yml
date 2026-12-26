@@ -52,6 +52,39 @@ jobs:
           echo "$ANDROID_UPLOAD_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
           test -s android/app/release.keystore
 
+            - name: Verify restored Android signing credentials
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+        run: |
+          echo "Checking restored keystore fingerprint..."
+          sha256sum android/app/release.keystore
+
+          echo "Checking keystore password and alias..."
+          keytool -list \
+            -keystore android/app/release.keystore \
+            -storetype PKCS12 \
+            -storepass "$STORE_PASSWORD" \
+            -alias "$KEY_ALIAS" >/dev/null
+
+          echo "Checking private-key password..."
+          mkdir -p /tmp/signing-check
+          printf 'Signing test\n' > /tmp/signing-check/test.txt
+          jar --create \
+            --file /tmp/signing-check/test.jar \
+            -C /tmp/signing-check test.txt
+
+          jarsigner \
+            -keystore android/app/release.keystore \
+            -storetype PKCS12 \
+            -storepass "$STORE_PASSWORD" \
+            -keypass "$KEY_PASSWORD" \
+            /tmp/signing-check/test.jar \
+            "$KEY_ALIAS"
+
+          echo "SUCCESS: Both signing credentials are valid."
+
       - name: Build release APK
         working-directory: android
         env:
