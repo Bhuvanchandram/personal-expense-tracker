@@ -119,6 +119,19 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleRelease
 
+      - name: Verify APK signature and certificate
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+
+          test -s "$APK"
+          test -x "$APKSIGNER"
+
+          echo "Verifying APK signature and certificate..."
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+
+          echo "SUCCESS: APK signature verification passed."
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
