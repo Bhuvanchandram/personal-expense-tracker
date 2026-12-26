@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+coverage/
+expo-env.d.ts
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+credentials.json
+
+# Android generated files and signing keys
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/debug.keystore
+android/app/release.keystore
+*.jks
+*.keystore
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+
+# Local backup and audit artifacts
+*.pre-*
+npm-audit-report.json
+
+# Local build output
+android/.cxx/
+android/app/.cxx/

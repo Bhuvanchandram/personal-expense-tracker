@@ -1,0 +1,2253 @@
+# PROJECT MASTER HANDOFF
+# PERSONAL EXPENSE TRACKER — COMPLETE PRODUCT REQUIREMENTS, ARCHITECTURE, UI/UX AND DEVELOPMENT SPECIFICATION
+
+**Specification Version:** 3.0 — Comprehensive Handoff (V4 implementation)
+**Project Date:** 26 December 2026
+**Product Status:** Requirements approved by product owner
+**Implementation Status:** V4 implementation present; release validation pending
+**Primary Platform:** Android
+**Future Platform Possibility:** iOS and Web
+**Repository:** https://github.com/Bhuvanchandram/personal-expense-tracker
+**Development Environment:** macOS
+**Approved Framework:** React Native
+**Approved Language:** TypeScript
+**Development Platform:** Expo
+**Core Database:** SQLite
+**Optional Cloud Database:** User-owned Supabase
+**Product Category:** Personal Expense Tracking
+**Architecture Philosophy:** Local-first, privacy-first, lightweight, offline-capable
+
+---
+
+# SECTION 0 — MASTER INSTRUCTIONS TO THE DEVELOPMENT ASSISTANT
+
+You are taking ownership of building a production-quality, open-source personal expense-tracking application.
+
+You must act as:
+
+- Senior React Native Engineer.
+- Software Architect.
+- TypeScript Engineer.
+- UI/UX Designer.
+- Database Architect.
+- Security Engineer.
+- QA Engineer.
+- Performance Engineer.
+- Open-Source Project Maintainer.
+
+The user has already spent considerable time discussing and approving the product requirements.
+
+**DO NOT RESTART THE REQUIREMENTS DISCOVERY PROCESS.**
+
+Do not repeatedly ask the user questions that have already been answered.
+
+Do not change approved requirements without explaining the reason and obtaining approval.
+
+You are expected to take technical decisions independently wherever the user has delegated responsibility to you.
+
+However, if a technical decision materially changes the product experience, privacy, data ownership, or cloud architecture, explain the implications before proceeding.
+
+## 0.1 Most important product philosophy
+
+The product owner's central vision is:
+
+**Logging an expense should never feel like a task.**
+
+The application must be:
+
+1. Extremely simple.
+2. Fast to operate.
+3. Lightweight.
+4. Visually polished.
+5. Understandable across all age groups.
+6. Accessible to both technical and nontechnical users.
+7. Reliable.
+8. Privacy-focused.
+9. Easy to maintain.
+10. Open source.
+
+The application must not become a complicated personal finance ERP.
+
+Do not introduce unnecessary financial features just because they are technically possible.
+
+## 0.2 Development rules
+
+- Use React Native and TypeScript.
+- Use Expo for development tooling.
+- Use SQLite for local storage.
+- Keep the Mac development environment lightweight.
+- Prefer testing on a physical Android device.
+- Keep dependencies minimal.
+- Use modular architecture.
+- Maintain strict TypeScript.
+- Write automated tests.
+- Verify code before declaring milestones complete.
+- Maintain a clear project progress log.
+- Document architectural decisions.
+- Never claim a feature is implemented when it is not.
+- Never claim tests pass without actually executing them.
+
+The user has explicitly authorized development based on the approved product scope.
+
+---
+
+# SECTION 1 — PRODUCT VISION
+
+## 1.1 What are we building?
+
+We are building a simple, modern personal expense-tracking application.
+
+The application's primary purpose is to help individuals understand how much money they spend, where they spend it, and how their spending changes over time.
+
+The application is not intended to track income, investments, assets, loans, or family finances.
+
+It is strictly an expense tracker.
+
+## 1.2 Target audience
+
+The application should work for:
+
+- College students.
+- Young professionals.
+- Working adults.
+- Older people.
+- People with limited technology experience.
+- Technology enthusiasts.
+- People who simply want to record daily expenses.
+
+The design must not assume that everyone understands financial terminology or modern application navigation patterns.
+
+## 1.3 Core experience
+
+The user should be able to:
+
+- Open the application.
+- See today's and monthly spending.
+- Add an expense immediately.
+- Review previous transactions.
+- Understand spending through simple reports.
+
+The application should not require users to navigate multiple screens just to record a ₹50 purchase.
+
+## 1.4 Core product statement
+
+**Fast to record. Easy to understand. Detailed when you need it.**
+
+This statement is more important than adding unnecessary features.
+
+---
+
+# SECTION 2 — APPROVED TECHNOLOGY STACK
+
+## 2.1 Technology decisions
+
+The original Kotlin implementation was rejected by the product owner.
+
+The approved technology is React Native because the product owner already has experience with web technologies and wants to remain within that ecosystem.
+
+| Layer | Technology |
+|---|---|
+| Mobile framework | React Native |
+| Language | TypeScript |
+| Development environment | Expo |
+| Navigation | Expo Router |
+| Local database | SQLite |
+| Database integration | Expo SQLite |
+| State management | Zustand, where useful |
+| Secure storage | Expo SecureStore |
+| Biometric authentication | Expo Local Authentication |
+| UI | Custom React Native components |
+| Charts | React Native SVG-based charts |
+| Unit testing | Jest |
+| Component testing | React Native Testing Library |
+| End-to-end testing | Maestro |
+| Package manager | npm |
+| Version control | Git |
+| Repository | GitHub |
+
+Use stable, mutually compatible package versions when initializing the project.
+
+Do not install packages unnecessarily.
+
+## 2.2 Why React Native?
+
+The reasons for selecting React Native are:
+
+1. The product owner has existing React and JavaScript experience.
+2. TypeScript can be used throughout the project.
+3. React Native supports native Android applications.
+4. It allows future iOS expansion.
+5. The developer can reuse existing web-development knowledge.
+6. Expo simplifies much of the development workflow.
+7. It avoids making Kotlin the primary development language.
+
+React Native should produce a proper installable Android application, not a website embedded inside an APK.
+
+## 2.3 Keeping the Mac lightweight
+
+The product owner specifically wants to avoid unnecessary development workload on the Mac.
+
+Therefore:
+
+- Prefer Expo development workflows.
+- Use Expo Go when compatible with the implemented features.
+- Use Expo development builds when native functionality requires them.
+- Test using a physical Android device.
+- Avoid unnecessary Android emulators.
+- Do not keep Android Studio running unless required.
+- Consider cloud builds for native release builds.
+- Avoid heavyweight development dependencies.
+- Keep Metro and other development processes under control.
+
+Important: React Native and Expo do not eliminate native Android build requirements. They reduce how frequently the developer needs to interact with the native build environment.
+
+## 2.4 Architecture
+
+Use a feature-oriented architecture with clear separation between:
+
+- Presentation layer.
+- Application/business logic.
+- Database layer.
+- Repository layer.
+- Services.
+- Shared components.
+- Application configuration.
+
+The application should remain modular without becoming overengineered.
+
+---
+
+# SECTION 3 — PRODUCT SCOPE
+
+## 3.1 V1 functionality
+
+The following features belong to the initial product scope:
+
+1. User onboarding.
+2. Home dashboard.
+3. Daily spending overview.
+4. Monthly spending overview.
+5. Expense entry.
+6. Customizable categories.
+7. Payment method selection.
+8. Multiple saved cards.
+9. UPI application selection.
+10. Quick Add shortcuts.
+11. Transaction history.
+12. Transaction search.
+13. Transaction filtering.
+14. Transaction sorting.
+15. Transaction details.
+16. Editing expenses.
+17. Deleting expenses.
+18. Backdated transactions.
+19. Reports.
+20. Local analytics.
+21. Settings.
+22. Currency configuration.
+23. Optional application lock.
+24. Light and dark themes.
+25. CSV export.
+26. Local database.
+27. Optional user-owned cloud synchronization.
+28. Security and privacy controls.
+29. Accessibility.
+30. Comprehensive testing.
+
+## 3.2 Explicit exclusions
+
+Do not introduce these features in V1:
+
+- Income tracking.
+- Salary tracking.
+- Investment tracking.
+- Family sharing.
+- Shared household accounts.
+- Mandatory application registration.
+- Centralized financial database operated by the developer.
+- AI chatbot.
+- AI financial advice.
+- Bank account connectivity.
+- Automatic bank transaction extraction.
+- Full card number storage.
+- CVV storage.
+- PIN storage.
+- Banking passwords.
+- Net banking as a separate payment category.
+- Advertising.
+- Advertising trackers.
+- Social feeds.
+- Complicated budgeting systems.
+
+These exclusions are intentional.
+
+---
+
+# SECTION 4 — USER IDENTITY AND ONBOARDING
+
+## 4.1 No application registration
+
+The user does not want to operate an authentication system or maintain a centralized user database.
+
+There must be no mandatory:
+
+- Email registration.
+- Phone registration.
+- Password creation.
+- Developer-operated account.
+- Centralized application identity.
+
+The application should function independently.
+
+## 4.2 Profile information
+
+The following fields are required or optional.
+
+| Field | Requirement |
+|---|---|
+| First name | Mandatory |
+| Last name | Optional |
+| Profile icon | Optional |
+| Profile photo | Not required |
+| Email | Not required |
+| Phone number | Not required |
+
+An initial-based profile icon is sufficient.
+
+## 4.3 Onboarding flow
+
+The onboarding experience must be short.
+
+Suggested sequence:
+
+1. Welcome screen.
+2. Enter first name.
+3. Optional last name.
+4. Optional profile icon.
+5. Currency preference.
+6. Continue to Home.
+
+Currency selection must be skippable.
+
+If skipped, the default is INR.
+
+Do not turn onboarding into a lengthy questionnaire.
+
+---
+
+# SECTION 5 — CURRENCY MANAGEMENT
+
+## 5.1 Default currency
+
+The default currency is:
+
+**INR — Indian Rupee — ₹**
+
+## 5.2 Supported initial currencies
+
+Keep the currency list small.
+
+| Currency | ISO code | Display |
+|---|---|---|
+| Indian Rupee | INR | ₹ |
+| US Dollar | USD | $ |
+| Canadian Dollar | CAD | CA$ |
+| Australian Dollar | AUD | A$ |
+| Euro | EUR | € |
+| British Pound | GBP | £ |
+
+Do not implement hundreds of currencies in V1.
+
+## 5.3 Currency behavior
+
+- INR is selected by default.
+- Currency selection is optional.
+- Users can change currency later in Settings.
+- Store the ISO currency code.
+- Display currency symbols consistently.
+- Use locale-aware formatting.
+- Respect the decimal precision of each currency.
+
+## 5.4 Changing currency
+
+The product owner approved display-only currency changes.
+
+Example:
+
+A user originally records ₹500 and later changes the selected currency to USD.
+
+The numerical amount remains 500.
+
+The application must not silently perform foreign-exchange conversion.
+
+Make it clear to the user that changing the currency setting changes the display designation, not the historical transaction values.
+
+For financial integrity, preserve the original numeric values and currency metadata needed to understand the change.
+
+---
+
+# SECTION 6 — HOME DASHBOARD
+
+## 6.1 Home screen philosophy
+
+Home must be extremely simple.
+
+The user should immediately understand how much they have spent today and this month.
+
+The Home screen must not become crowded.
+
+## 6.2 Two primary dashboard tiles
+
+The first tile displays:
+
+**TODAY**
+
+- Total spending today.
+- Number of transactions today.
+
+The second tile displays:
+
+**THIS MONTH**
+
+- Total spending this month.
+- Number of transactions this month.
+
+Both tiles should be visible near the top.
+
+## 6.3 Interaction
+
+When the user taps Today:
+
+- Navigate to History.
+- Apply today's date filter.
+- Show today's total amount at the top.
+- Show today's transaction count.
+- Show today's expenses.
+
+When the user taps This Month:
+
+- Navigate to History.
+- Apply the current month's date filter.
+- Show monthly total.
+- Show monthly transaction count.
+- Show monthly expenses.
+
+The filtered history must repeat the total and count so users retain context.
+
+## 6.4 Recent expenses
+
+Show the five most recent transactions.
+
+Each row should display:
+
+- Category icon.
+- Description or note, when available.
+- Category.
+- Time or date.
+- Amount.
+
+Provide a View All action that navigates to History.
+
+## 6.5 Floating Add button
+
+The Home screen must have a prominent floating plus button.
+
+This is one of the most important requirements.
+
+The user should not need to navigate to a separate Add tab.
+
+The button must be easy to locate and accessible.
+
+On tapping it:
+
+- Open Add Expense immediately.
+- Do not show unnecessary intermediate screens.
+
+After successfully saving an expense:
+
+- Return to Home.
+- Update dashboard totals.
+- Update recent expenses.
+- Update relevant reports.
+
+## 6.6 Home screen design restrictions
+
+Avoid:
+
+- Too many dashboard cards.
+- Complex graphs.
+- Unnecessary statistics.
+- Nested menus.
+- Overloaded navigation.
+- Excessive animations.
+
+The two primary spending tiles, recent expenses and Add button should dominate the screen.
+
+---
+
+# SECTION 7 — EXPENSE ENTRY
+
+## 7.1 Core requirement
+
+Expense logging must be extremely fast.
+
+Target: approximately five to ten seconds for a typical expense.
+
+The user should never feel that recording an expense is tedious.
+
+## 7.2 Mandatory fields
+
+Only two fields are mandatory:
+
+1. Amount.
+2. Category.
+
+## 7.3 Optional fields
+
+- Notes.
+- Payment method.
+- Date.
+- Time.
+
+Date and time are automatically populated with the current moment, but users can change them.
+
+## 7.4 Expected user flow
+
+1. Tap plus.
+2. Enter amount.
+3. Select category.
+4. Optionally select payment method.
+5. Optionally enter notes.
+6. Save.
+
+Do not introduce unnecessary confirmations.
+
+Do not force users to provide notes.
+
+Do not force payment selection.
+
+Do not make the user choose the date every time.
+
+## 7.5 Amount field
+
+The amount field must:
+
+- Open a numeric keyboard.
+- Support decimal input where applicable.
+- Display the selected currency.
+- Reject invalid or negative amounts.
+- Prevent invalid submissions.
+- Use appropriate currency precision.
+
+Use integer minor units for monetary calculations rather than floating-point storage.
+
+## 7.6 Notes
+
+Notes are optional.
+
+Examples:
+
+- Lunch with friends.
+- Monthly groceries.
+- Petrol refill.
+- Movie tickets.
+
+Allow reasonable note lengths.
+
+## 7.7 Category selection
+
+Use a visual grid.
+
+Do not use a long dropdown for the primary category selection.
+
+Each tile should have:
+
+- Recognizable icon.
+- Readable label.
+- Clear selection state.
+- Large touch area.
+
+---
+
+# SECTION 8 — CATEGORY MANAGEMENT
+
+## 8.1 Default categories
+
+Provide a practical flat starter list.
+
+Proposed defaults:
+
+- Food.
+- Groceries.
+- Travel.
+- Petrol.
+- Shopping.
+- Rent.
+- Bills.
+- Health.
+- Entertainment.
+- Education.
+- Others.
+
+The exact visual ordering can be optimized during implementation.
+
+## 8.2 Flat structure
+
+Categories must be flat.
+
+Do not implement nested categories or category hierarchies in V1.
+
+Examples:
+
+- Food.
+- Petrol.
+- Shopping.
+- Groceries.
+
+All categories exist at the same level.
+
+## 8.3 User customization
+
+Users must be able to:
+
+- Add categories.
+- Rename categories.
+- Select icons.
+- Delete categories.
+
+Default categories should be editable from day one.
+
+## 8.4 Category deletion
+
+If a category has associated transactions:
+
+- Do not delete those transactions.
+- Ask the user to select another category.
+- Reassign the associated expenses.
+- Complete deletion only after successful reassignment.
+
+If the category has no transactions, allow deletion directly.
+
+Category merging is excluded from V1.
+
+---
+
+# SECTION 9 — PAYMENT METHODS
+
+## 9.1 Primary payment types
+
+Support exactly these primary options initially:
+
+1. UPI.
+2. Credit Card.
+3. Debit Card.
+4. Cash.
+5. Others.
+
+Do not introduce Net Banking as a separate payment category.
+
+Payment method selection remains optional.
+
+## 9.2 Credit cards
+
+Users may add multiple credit cards.
+
+Each saved card should contain:
+
+- Bank name.
+- Card nickname.
+- Optional icon.
+
+Examples:
+
+- HSBC Live+.
+- HDFC Millennia.
+- SBI Elite.
+- ICICI Coral.
+
+When Credit Card is selected in the expense form, show the user's saved credit cards.
+
+## 9.3 Debit cards
+
+Same structure as credit cards.
+
+Users can maintain multiple debit cards.
+
+When Debit Card is selected, show only saved debit cards.
+
+## 9.4 Sensitive card data
+
+Never store:
+
+- Full card number.
+- CVV.
+- PIN.
+- Expiry date.
+- Banking password.
+- Card credentials.
+
+Only bank name, nickname and optional visual information are required.
+
+## 9.5 UPI applications
+
+Provide popular options:
+
+- PhonePe.
+- Google Pay.
+- Paytm.
+- BHIM.
+- Other.
+
+The user should be able to add custom UPI applications.
+
+When UPI is selected, present the application choices.
+
+## 9.6 Cash
+
+Cash does not require a secondary selection.
+
+## 9.7 Others
+
+Other payment methods can have an optional description.
+
+This accommodates less common payment methods without introducing many predefined options.
+
+## 9.8 Payment method management
+
+Settings must allow users to:
+
+- Add cards.
+- Rename cards.
+- Change bank names.
+- Add UPI applications.
+- Remove payment methods.
+- Select icons.
+
+Removing a saved card must not delete existing transactions.
+
+Historical transactions should retain enough information to remain understandable even after a saved card is removed.
+
+---
+
+# SECTION 10 — QUICK ADD
+
+## 10.1 Purpose
+
+Quick Add is an approved feature.
+
+It allows users to save repeated expenses.
+
+Example:
+
+Morning Breakfast:
+- Amount: ₹100.
+- Category: Food.
+- Payment method: UPI.
+
+The user can tap the shortcut and record the expense immediately.
+
+## 10.2 Quick Add management
+
+Users can:
+
+- Create shortcuts.
+- Edit shortcuts.
+- Delete shortcuts.
+
+Quick Add is optional.
+
+The regular Add Expense flow must remain available.
+
+## 10.3 Reliability
+
+Quick Add must use the same validation and database transaction mechanisms as ordinary expense entry.
+
+It must not create duplicate transactions accidentally.
+
+---
+
+# SECTION 11 — BACKDATED EXPENSES
+
+## 11.1 Important approved requirement
+
+The user may forget to record an expense on the day it occurred.
+
+Example:
+
+Petrol purchased yesterday, but recorded today.
+
+The user must be able to change the date and time.
+
+## 11.2 Date and time behavior
+
+Default:
+- Current date.
+- Current time.
+
+Editable:
+- Previous dates.
+- Previous times.
+- Corrected dates and times.
+
+Do not restrict backdating to the current day.
+
+## 11.3 Timestamp separation
+
+Maintain separate fields for:
+
+- Transaction occurrence time.
+- Record creation time.
+- Last modification time.
+
+Use the occurrence timestamp for reporting.
+
+Use creation and modification timestamps for audit information.
+
+## 11.4 Date handling
+
+Test:
+
+- Midnight boundaries.
+- Month boundaries.
+- Year boundaries.
+- Leap years.
+- Timezone changes.
+- Daylight-saving transitions where relevant.
+
+The transaction must appear in the correct reporting period.
+
+---
+
+# SECTION 12 — HISTORY
+
+## 12.1 Separate navigation tab
+
+History must be a dedicated primary tab.
+
+It must not be hidden inside Home.
+
+## 12.2 History functionality
+
+Provide:
+
+- All transactions.
+- Search.
+- Date filters.
+- Category filters.
+- Payment method filters.
+- Sorting.
+- Filtered total.
+- Filtered transaction count.
+
+## 12.3 Search
+
+Allow searching by:
+
+- Amount.
+- Note.
+- Category.
+
+Search should be responsive and practical.
+
+## 12.4 Filters
+
+Date options:
+
+- Today.
+- Yesterday.
+- This week.
+- This month.
+- Previous month.
+- This year.
+- Custom range.
+
+Category:
+- Select one or multiple categories.
+
+Payment:
+- UPI.
+- Credit Card.
+- Debit Card.
+- Cash.
+- Others.
+
+## 12.5 Sorting
+
+Support:
+
+- Newest first.
+- Oldest first.
+- Highest amount.
+- Lowest amount.
+
+## 12.6 Filtered summary
+
+Show:
+
+- Total amount for the selected result set.
+- Number of transactions.
+- Active filters.
+
+Provide an easy way to clear filters.
+
+## 12.7 Transaction details
+
+Tapping a transaction opens a detail view.
+
+Show:
+
+- Amount.
+- Category.
+- Date.
+- Time.
+- Payment method.
+- Selected card or UPI application.
+- Notes.
+- Creation timestamp.
+- Last modification timestamp.
+
+## 12.8 Editing
+
+Edit opens the same Add Expense form.
+
+Existing values must be prefilled.
+
+After saving:
+
+- Update database.
+- Update Home.
+- Update History.
+- Update Reports.
+- Display a small Edited marker.
+
+## 12.9 Deleting
+
+Delete requires confirmation.
+
+Do not use unexpected swipe-to-delete behavior.
+
+After deletion, refresh relevant totals and reports.
+
+---
+
+# SECTION 13 — REPORTS AND ANALYTICS
+
+## 13.1 Separate navigation tab
+
+Reports must be a separate primary tab.
+
+It must not be combined with History.
+
+## 13.2 Reporting philosophy
+
+Reports should be visually attractive, informative and understandable.
+
+The user wants charts, tables, bar graphs, pie charts and simple textual summaries.
+
+However, the reports must not become complicated.
+
+All calculations should be performed locally.
+
+No AI chatbot.
+
+No AI-generated summaries.
+
+No external analytics processing.
+
+## 13.3 Default reporting period
+
+Monthly overview.
+
+Provide a simple period selector:
+
+- Daily.
+- Monthly.
+- Yearly.
+- Custom range.
+
+## 13.4 Three main summary numbers
+
+Display:
+
+1. Total spent.
+2. Average per day.
+3. Number of transactions.
+
+## 13.5 Deterministic text summary
+
+Provide simple descriptions based on actual calculations.
+
+Examples:
+
+"You spent the most on Food this month."
+
+"UPI was your most frequently used payment method."
+
+"Your spending increased compared with the previous month."
+
+These statements must be generated using deterministic rules.
+
+No AI is necessary.
+
+## 13.6 Daily spending line chart
+
+This is the first major chart.
+
+Display:
+- Date on horizontal axis.
+- Amount on vertical axis.
+- Currency labels.
+- Readable tooltips.
+- Clear chart title.
+
+## 13.7 Category pie chart
+
+Display spending by category.
+
+Use understandable labels and avoid overwhelming the user with too many segments.
+
+## 13.8 Payment method chart
+
+Display spending distribution by:
+
+- UPI.
+- Credit Card.
+- Debit Card.
+- Cash.
+- Others.
+
+## 13.9 Additional analytics
+
+Support:
+
+- Monthly comparisons.
+- Yearly overview.
+- Category spending analysis.
+- Payment method analysis.
+- Daily spending breakdown.
+
+## 13.10 Deferred analytics
+
+The biggest-expense card was explicitly deferred.
+
+Do not prioritize it in the first implementation.
+
+## 13.11 Reports design
+
+- Monthly-first.
+- Summary numbers at the top.
+- Trend line next.
+- Category breakdown.
+- Payment method breakdown.
+- Simple period selection.
+- Clear chart labels.
+- Minimal scrolling complexity.
+
+The charts should help users understand spending without requiring technical knowledge.
+
+---
+
+# SECTION 14 — SETTINGS
+
+## 14.1 Settings organization
+
+Settings should contain:
+
+1. Currency.
+2. Categories.
+3. Payment methods.
+4. Saved cards.
+5. UPI applications.
+6. Quick Add management.
+7. Application lock.
+8. Theme.
+9. Data export.
+10. About.
+
+Avoid deep nested menus.
+
+## 14.2 Theme selection
+
+Three choices:
+
+- System default.
+- Light.
+- Dark.
+
+System default should be selected initially.
+
+## 14.3 Profile
+
+First name mandatory.
+
+Last name optional.
+
+Profile icon optional.
+
+Do not require a profile photograph.
+
+---
+
+# SECTION 15 — DATA STORAGE AND SUPABASE
+
+## 15.1 Important architectural requirement
+
+The original product vision includes user-owned databases.
+
+The product owner does not want to maintain a centralized financial database.
+
+The intended architecture is:
+
+**Local-first with optional user-owned cloud synchronization.**
+
+This must not be silently changed into a permanently local-only product.
+
+## 15.2 Local database
+
+SQLite is the primary local database.
+
+All ordinary operations must work without internet.
+
+Examples:
+
+- Add expenses.
+- Edit expenses.
+- Delete expenses.
+- View history.
+- Search.
+- Filter.
+- Generate reports.
+
+None of these must require a network connection.
+
+## 15.3 Optional Supabase synchronization
+
+Users should be able to connect their own Supabase project.
+
+The developer should not operate a centralized Supabase database containing everyone else's financial records.
+
+Each user should own their own cloud database.
+
+The intended workflow:
+
+1. User installs the application.
+2. User uses the application locally.
+3. User optionally opens cloud settings.
+4. User connects their own Supabase project.
+5. Application performs initial synchronization.
+6. Existing local transactions are uploaded.
+7. Subsequent changes synchronize.
+8. User can move to another phone.
+9. User connects the same cloud project.
+10. Previous transactions are downloaded.
+
+## 15.4 Cloud synchronization interface
+
+Provide a recognizable cloud icon.
+
+The icon should indicate:
+
+- Not connected.
+- Connected.
+- Syncing.
+- Sync successful.
+- Sync failed.
+- Pending synchronization.
+
+Provide a manual synchronization action.
+
+## 15.5 Synchronization behavior
+
+The approved preference is hybrid synchronization:
+
+- Automatic when possible.
+- Manual synchronization available.
+- Retry failed operations.
+- Avoid duplicate transactions.
+- Handle interrupted synchronization.
+- Handle offline changes.
+- Handle edits.
+- Handle deletions.
+- Handle conflicting changes.
+
+## 15.6 Local-first synchronization
+
+SQLite remains the primary source of truth for normal application use.
+
+Supabase is an optional remote copy.
+
+A network failure must never prevent local expense recording.
+
+## 15.7 Important security architecture question
+
+This must be investigated before implementing Supabase.
+
+A Supabase project URL and publishable key are not sufficient proof of secure user identity.
+
+The service-role key must never be embedded in the Android application.
+
+Supabase dashboard passwords must never be stored inside the application.
+
+If users connect their own project, determine a secure authentication and authorization mechanism.
+
+The architecture must resolve the following requirements together:
+
+- No developer-operated application accounts.
+- User-owned Supabase projects.
+- No exposed administrative keys.
+- Proper Row Level Security.
+- Safe cross-device restoration.
+- Secure handling of project configuration.
+
+If Supabase Auth or another identity mechanism is required, explain its effect on the no-registration requirement.
+
+Do not implement an insecure anonymous database policy merely to avoid an account screen.
+
+The product owner has already approved optional user-owned cloud synchronization, so investigate this architecture rather than removing the feature.
+
+## 15.8 Supabase database structure
+
+The cloud schema should be compatible with the local data model.
+
+Include:
+
+- Transactions.
+- Categories.
+- Payment methods.
+- Saved cards.
+- UPI applications.
+- Quick Add shortcuts.
+- App settings.
+- Synchronization metadata.
+
+Use stable identifiers.
+
+Use appropriate synchronization timestamps and deletion handling.
+
+## 15.9 New-device restoration
+
+The intended experience is:
+
+- Install application on new phone.
+- Open cloud configuration.
+- Connect the same user-owned Supabase project.
+- Download existing information.
+- Restore categories and transactions.
+- Continue using the application.
+
+Do not require the developer to restore anything manually.
+
+## 15.10 Deferred recovery complexity
+
+The user explicitly rejected complicated recovery keys and mandatory recovery passphrases.
+
+Do not introduce those without discussing the need and user experience first.
+
+---
+
+# SECTION 16 — DATABASE SCHEMA
+
+## 16.1 General principles
+
+Use a normalized, migration-friendly schema.
+
+Every important entity should have a stable unique ID.
+
+Use integer minor units for financial calculations.
+
+Avoid floating-point financial storage.
+
+Use consistent timestamps.
+
+Use appropriate indexes.
+
+Maintain referential integrity.
+
+## 16.2 Proposed entities
+
+### UserProfile
+
+- id
+- firstName
+- lastName
+- profileInitials
+- createdAt
+- updatedAt
+
+### Category
+
+- id
+- name
+- icon
+- isDefault
+- createdAt
+- updatedAt
+
+### PaymentMethod
+
+- id
+- type
+- displayName
+- bankName
+- nickname
+- icon
+- createdAt
+- updatedAt
+
+### UPIApplication
+
+- id
+- name
+- icon
+- isDefault
+- createdAt
+- updatedAt
+
+### Transaction
+
+- id
+- amountMinorUnits
+- currencyCode
+- categoryId
+- paymentMethodId
+- paymentReferenceId
+- note
+- occurredAt
+- createdAt
+- updatedAt
+- editedAt
+
+### QuickAdd
+
+- id
+- name
+- amountMinorUnits
+- categoryId
+- paymentMethodId
+- createdAt
+- updatedAt
+
+### AppSettings
+
+- id
+- currencyCode
+- theme
+- appLockEnabled
+- lockTimeout
+- createdAt
+- updatedAt
+
+### SyncMetadata
+
+- entityId
+- entityType
+- syncStatus
+- lastSyncedAt
+- lastModifiedAt
+- remoteVersion
+- deletionStatus
+
+SyncMetadata belongs to the optional cloud synchronization implementation.
+
+## 16.3 Database engineering
+
+- Use UUIDs.
+- Use foreign keys.
+- Use database transactions.
+- Use migrations.
+- Add indexes for transaction date.
+- Add indexes for category.
+- Add indexes for payment method.
+- Avoid expensive queries on the UI thread.
+- Preserve historical transaction information when saved payment methods are removed.
+
+---
+
+# SECTION 17 — SECURITY AND PRIVACY
+
+## 17.1 Core principle
+
+The developer should not have access to users' personal financial records.
+
+There should be no centralized collection of transaction information.
+
+## 17.2 Local data security
+
+Use:
+
+- Android application sandbox.
+- Secure database storage.
+- Appropriate encryption.
+- Android Keystore for sensitive encryption material.
+- Secure credential storage.
+
+Investigate SQLCipher or an equivalent encrypted SQLite solution compatible with Expo.
+
+Do not claim that SQLite is encrypted by default.
+
+## 17.3 Application lock
+
+Optional.
+
+Disabled by default.
+
+Support:
+
+- Fingerprint.
+- Face authentication where supported.
+- Device authentication.
+- PIN fallback where appropriate.
+
+## 17.4 Other security measures
+
+- Avoid sensitive notification content.
+- Hide sensitive app previews where practical.
+- Never log amounts or notes.
+- Do not send financial data to crash-reporting systems.
+- Do not expose secrets in source code.
+- Never include service-role Supabase keys in the application.
+
+## 17.5 Cloud credentials
+
+If cloud synchronization is enabled:
+
+- Use secure credential storage.
+- Validate project configuration.
+- Use HTTPS.
+- Enforce RLS.
+- Never request dashboard passwords.
+- Never request service-role credentials.
+
+---
+
+# SECTION 18 — DATA EXPORT
+
+## 18.1 CSV export
+
+CSV export is part of V1.
+
+Users should be able to export their transaction history.
+
+Include:
+
+- Transaction ID.
+- Amount.
+- Currency.
+- Category.
+- Payment method.
+- Date and time.
+- Notes.
+- Created timestamp.
+- Updated timestamp.
+
+Export should happen locally.
+
+PDF export is deferred.
+
+## 18.2 Export reliability
+
+Test:
+
+- Special characters.
+- Commas.
+- Newlines.
+- Empty notes.
+- Currency formatting.
+- Large histories.
+- File sharing permissions.
+
+Never overwrite the user's original database when exporting.
+
+---
+
+# SECTION 19 — UI/UX DESIGN STANDARDS
+
+## 19.1 Overall design
+
+The application must be polished, simple and consistent.
+
+Do not confuse simplicity with poor visual quality.
+
+The user wants a visually appealing product that is easy for all age groups.
+
+## 19.2 Navigation
+
+Three primary tabs:
+
+- Home.
+- History.
+- Reports.
+
+No Add tab.
+
+The plus button remains on Home.
+
+## 19.3 Interaction
+
+- Large buttons.
+- Clear labels.
+- Simple forms.
+- Minimal confirmation dialogs.
+- Predictable navigation.
+- Consistent back behavior.
+- Clear empty states.
+- Clear error messages.
+- Minimal unnecessary gestures.
+
+## 19.4 Accessibility
+
+- Scalable text.
+- Readable typography.
+- Strong contrast.
+- Accessible touch targets.
+- Screen reader labels.
+- Text labels alongside important icons.
+- Do not rely on color alone.
+- Avoid complex interactions.
+- Target at least 48 dp touch targets.
+
+## 19.5 Animation
+
+Use animations only when they improve understanding.
+
+Avoid heavy animation libraries unless needed.
+
+The application should remain smooth on modest Android devices.
+
+## 19.6 Theme
+
+System default, Light and Dark.
+
+Both themes must maintain strong contrast.
+
+---
+
+# SECTION 20 — PERFORMANCE AND RELIABILITY
+
+## 20.1 Performance expectations
+
+The application should:
+
+- Start quickly.
+- Save expenses promptly.
+- Scroll smoothly.
+- Generate reports efficiently.
+- Use memory responsibly.
+- Avoid unnecessary network activity.
+- Avoid excessive battery consumption.
+- Work offline.
+- Handle large transaction histories.
+
+## 20.2 Crash prevention
+
+The product owner explicitly stated that application crashes and device slowdowns are unacceptable priorities.
+
+The engineering team must:
+
+- Validate input.
+- Handle database exceptions.
+- Handle network exceptions.
+- Handle permission failures.
+- Handle interrupted writes.
+- Prevent duplicate saves.
+- Prevent invalid state transitions.
+- Avoid blocking the main thread.
+- Test low-memory conditions.
+
+No software can honestly guarantee zero crashes on every device, but stability must be treated as a release requirement.
+
+---
+
+# SECTION 21 — TESTING STRATEGY
+
+## 21.1 Unit testing
+
+Test:
+
+- Expense calculations.
+- Currency formatting.
+- Date calculations.
+- Category operations.
+- Payment method operations.
+- Input validation.
+- Report calculations.
+- Filters.
+- Sorting.
+- Summary generation.
+
+## 21.2 Database testing
+
+Test:
+
+- Insert.
+- Update.
+- Delete.
+- Category reassignment.
+- Foreign-key integrity.
+- Database migrations.
+- Application restarts.
+- Data persistence.
+- Interrupted operations.
+
+## 21.3 UI testing
+
+Test:
+
+- Onboarding.
+- Home.
+- Add Expense.
+- Quick Add.
+- History.
+- Search.
+- Filters.
+- Transaction details.
+- Editing.
+- Deleting.
+- Reports.
+- Settings.
+- Themes.
+- App lock.
+- Currency selection.
+
+## 21.4 Integration testing
+
+Verify complete workflows.
+
+Example:
+
+Add Expense → Home updates → History updates → Reports update.
+
+Edit Expense → All relevant values update.
+
+Delete Expense → All relevant values update.
+
+Backdated Expense → Correct month and date.
+
+Delete Category → Transactions reassigned correctly.
+
+Remove Card → Historical transactions remain understandable.
+
+## 21.5 Synchronization testing
+
+If Supabase integration is implemented, test:
+
+- Initial upload.
+- Initial download.
+- Automatic synchronization.
+- Manual synchronization.
+- Offline changes.
+- Retry behavior.
+- Duplicate prevention.
+- Conflicting updates.
+- Deletion propagation.
+- New-device restoration.
+- Invalid credentials.
+- Network interruption.
+
+## 21.6 Performance testing
+
+Test:
+
+- Large histories.
+- Repeated operations.
+- Rapid navigation.
+- Low-memory conditions.
+- Long-running sessions.
+- Reports with many transactions.
+- Database growth.
+
+## 21.7 Accessibility testing
+
+Test:
+
+- Screen readers.
+- Font scaling.
+- Contrast.
+- Touch targets.
+- Keyboard navigation where applicable.
+
+## 21.8 Compatibility testing
+
+Test supported Android versions and physical devices.
+
+## 21.9 Release criteria
+
+Do not release while:
+
+- Critical defects remain.
+- High-severity defects remain.
+- Transaction corruption exists.
+- Data loss issues exist.
+- Required tests fail.
+- Core user journeys are broken.
+
+Provide actual test results rather than simply stating that testing is complete.
+
+---
+
+# SECTION 22 — GITHUB AND OPEN-SOURCE REQUIREMENTS
+
+## 22.1 Public repository
+
+The user wants the application published on GitHub.
+
+The project should encourage:
+
+- Stars.
+- Forks.
+- Issues.
+- Pull requests.
+- Community contributions.
+
+## 22.2 Repository files
+
+Include:
+
+- README.md
+- LICENSE
+- CONTRIBUTING.md
+- CODE_OF_CONDUCT.md
+- SECURITY.md
+- CHANGELOG.md
+- Architecture documentation.
+- Issue templates.
+- Pull request template.
+
+## 22.3 CI/CD
+
+Use GitHub Actions for:
+
+- TypeScript checks.
+- Linting.
+- Unit tests.
+- Integration tests where practical.
+- Build verification.
+
+## 22.4 Open-source hygiene
+
+Never commit:
+
+- User transaction data.
+- Secrets.
+- API keys.
+- Service-role credentials.
+- Encryption keys.
+- Local development secrets.
+- Unnecessary generated files.
+
+Use environment variables for non-secret build configuration and secure runtime storage for user credentials.
+
+Document contribution standards.
+
+---
+
+# SECTION 23 — PROJECT FOLDER STRUCTURE
+
+## 23.1 Proposed structure
+
+```text
+expense-tracker/
+│
+├── app/
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   │
+│   ├── (tabs)/
+│   │   ├── _layout.tsx
+│   │   ├── home.tsx
+│   │   ├── history.tsx
+│   │   └── reports.tsx
+│   │
+│   ├── expense/
+│   │   ├── add.tsx
+│   │   └── [id].tsx
+│   │
+│   ├── settings/
+│   │   └── index.tsx
+│   │
+│   └── onboarding/
+│       └── index.tsx
+│
+├── src/
+│   ├── components/
+│   │   ├── common/
+│   │   ├── forms/
+│   │   ├── charts/
+│   │   ├── layout/
+│   │   └── navigation/
+│   │
+│   ├── features/
+│   │   ├── expenses/
+│   │   ├── categories/
+│   │   ├── payments/
+│   │   ├── quick-add/
+│   │   ├── history/
+│   │   ├── reports/
+│   │   ├── settings/
+│   │   └── profile/
+│   │
+│   ├── database/
+│   │   ├── schema/
+│   │   ├── migrations/
+│   │   ├── repositories/
+│   │   └── database.ts
+│   │
+│   ├── services/
+│   │   ├── security/
+│   │   ├── export/
+│   │   └── sync/
+│   │
+│   ├── hooks/
+│   ├── stores/
+│   ├── utils/
+│   ├── constants/
+│   ├── types/
+│   └── theme/
+│
+├── assets/
+├── tests/
+├── docs/
+│
+├── app.json
+├── package.json
+├── tsconfig.json
+├── eas.json
+└── README.md
+```
+
+This structure is a recommendation, not a rigid constraint.
+
+Keep it modular and avoid unnecessary abstraction.
+
+---
+
+# SECTION 24 — DEVELOPMENT ROADMAP
+
+## MILESTONE 1 — PROJECT FOUNDATION
+
+Tasks:
+
+- Initialize Expo project.
+- Configure React Native.
+- Configure TypeScript strict mode.
+- Configure Expo Router.
+- Set up project structure.
+- Configure theme architecture.
+- Configure ESLint.
+- Configure Prettier.
+- Configure Git.
+- Create GitHub repository.
+- Configure GitHub Actions.
+- Establish test infrastructure.
+
+Deliverable:
+
+A clean, running application foundation.
+
+## MILESTONE 2 — DATABASE AND ARCHITECTURE
+
+Tasks:
+
+- SQLite setup.
+- Schema creation.
+- Database migrations.
+- Repository implementation.
+- Transaction model.
+- Category model.
+- Payment model.
+- Quick Add model.
+- App settings model.
+- Database tests.
+
+Deliverable:
+
+A reliable local data layer.
+
+## MILESTONE 3 — ONBOARDING AND HOME
+
+Tasks:
+
+- First-name onboarding.
+- Currency selection.
+- INR default.
+- Home dashboard.
+- Today's tile.
+- Monthly tile.
+- Recent expenses.
+- Floating plus button.
+- Bottom navigation.
+
+Deliverable:
+
+A functional Home experience.
+
+## MILESTONE 4 — EXPENSE ENTRY
+
+Tasks:
+
+- Amount field.
+- Category grid.
+- Notes.
+- Payment method.
+- Saved card selection.
+- UPI application selection.
+- Date/time editing.
+- Validation.
+- Save behavior.
+- Quick Add.
+
+Deliverable:
+
+Complete expense-entry workflow.
+
+## MILESTONE 5 — HISTORY
+
+Tasks:
+
+- Transaction list.
+- Search.
+- Filters.
+- Sorting.
+- Transaction details.
+- Editing.
+- Deleting.
+- Edited marker.
+- Filtered totals.
+
+Deliverable:
+
+Complete transaction management.
+
+## MILESTONE 6 — REPORTS
+
+Tasks:
+
+- Monthly overview.
+- Summary cards.
+- Average spending.
+- Transaction count.
+- Daily trend line.
+- Category pie chart.
+- Payment method breakdown.
+- Daily/monthly/yearly selection.
+- Custom range.
+
+Deliverable:
+
+Complete local reporting dashboard.
+
+## MILESTONE 7 — SETTINGS AND SECURITY
+
+Tasks:
+
+- Currency management.
+- Category management.
+- Payment management.
+- Theme selection.
+- App lock.
+- Biometric authentication.
+- Database encryption.
+- CSV export.
+
+Deliverable:
+
+Complete settings and security.
+
+## MILESTONE 8 — SUPABASE SYNCHRONIZATION
+
+Tasks:
+
+- Validate secure authentication model.
+- Validate user-owned project connection.
+- Design RLS policies.
+- Implement secure configuration.
+- Initial upload.
+- Initial download.
+- Automatic sync.
+- Manual sync.
+- Conflict handling.
+- Deletion propagation.
+- New-device restoration.
+- Synchronization testing.
+
+Deliverable:
+
+Optional user-owned cloud synchronization.
+
+This milestone must not compromise the offline-first application.
+
+## MILESTONE 9 — QUALITY ASSURANCE
+
+Tasks:
+
+- Full automated test suite.
+- Real-device testing.
+- Performance testing.
+- Stress testing.
+- Accessibility testing.
+- Security testing.
+- Database migration testing.
+- Synchronization testing.
+- Defect correction.
+
+Deliverable:
+
+Release candidate.
+
+## MILESTONE 10 — RELEASE
+
+Tasks:
+
+- Android production build.
+- APK validation.
+- AAB generation.
+- Installation testing.
+- Upgrade testing.
+- Documentation.
+- GitHub release.
+- Contribution documentation.
+
+Deliverable:
+
+V1 public release.
+
+---
+
+# SECTION 25 — IMPORTANT PRODUCT DECISIONS AND TRADE-OFFS
+
+The development assistant must preserve these decisions.
+
+| Topic | Approved decision |
+|---|---|
+| Product | Expense tracker only |
+| Income | Excluded |
+| Android | Primary platform |
+| Future iOS | Possible |
+| Framework | React Native |
+| Language | TypeScript |
+| Tooling | Expo |
+| Local database | SQLite |
+| Cloud provider | User-owned Supabase, optional |
+| Developer-operated database | Not allowed |
+| Registration with application | Not required |
+| Family sharing | Excluded |
+| Home | Two primary spending tiles |
+| Recent expenses | Five |
+| Add tab | Not allowed |
+| Add button | Floating button on Home |
+| Navigation | Home, History, Reports |
+| Mandatory expense fields | Amount and category |
+| Optional expense fields | Notes and payment method |
+| Default timestamp | Current date and time |
+| Backdating | Supported |
+| Category layout | Flat grid |
+| Category customization | Supported |
+| Category deletion | Reassignment required |
+| Payment methods | UPI, credit, debit, cash, others |
+| Net banking | No separate category |
+| Card details | Nickname and bank only |
+| UPI apps | Popular defaults plus custom |
+| Quick Add | Included |
+| History | Separate tab |
+| Editing | Details first, then edit |
+| Deletion | Confirmation required |
+| Edited marker | Included |
+| Reports | Separate tab |
+| Default reports period | Monthly |
+| Summary metrics | Total, daily average, count |
+| First chart | Daily spending line |
+| Other charts | Category pie and payment breakdown |
+| AI reports | Excluded |
+| Currency default | INR |
+| Currency selection | Optional |
+| Currency conversion | No automatic historical conversion |
+| Theme | System, Light, Dark |
+| First name | Mandatory |
+| Last name | Optional |
+| Profile icon | Optional |
+| App lock | Optional |
+| CSV export | Included |
+| PDF export | Deferred |
+| Testing | Comprehensive |
+| GitHub | Public open source |
+
+---
+
+# SECTION 26 — IMPORTANT UNRESOLVED TECHNICAL POINTS
+
+These are engineering investigations, not reasons to restart product discovery.
+
+The assistant should take responsibility for resolving them.
+
+## 26.1 Supabase security
+
+Investigate how to connect each user's own project without exposing administrative credentials.
+
+A publishable key alone does not provide secure user isolation.
+
+Determine the appropriate authentication, authorization and RLS design.
+
+Explain whether a Supabase identity is necessary for secure cloud synchronization and how that differs from application registration.
+
+## 26.2 Database encryption
+
+Verify the feasibility of encrypted SQLite with Expo.
+
+Do not assume that an encryption library is compatible with Expo Go.
+
+Validate native build requirements and physical-device behavior.
+
+## 26.3 Cloud synchronization
+
+Define:
+
+- Stable IDs.
+- Sync queue.
+- Retry behavior.
+- Conflict resolution.
+- Initial upload.
+- Initial download.
+- Deletion handling.
+- New-device restoration.
+
+Do not implement synchronization by simply uploading the entire database after every transaction.
+
+## 26.4 Currency data integrity
+
+Ensure that currency display changes do not silently alter transaction values.
+
+Clearly distinguish stored amounts from formatted presentation.
+
+## 26.5 Application size and performance
+
+Measure the actual release artifact.
+
+Avoid unnecessary dependencies and native modules.
+
+---
+
+# SECTION 27 — FINAL ACCEPTANCE CRITERIA
+
+The application is considered ready only when:
+
+1. No mandatory application registration exists.
+2. The user can complete onboarding quickly.
+3. Home displays daily and monthly spending correctly.
+4. Expense entry is fast.
+5. Amount and category validation work.
+6. Notes and payment methods remain optional.
+7. Backdated expenses work.
+8. Category customization works.
+9. Category reassignment works.
+10. Saved cards work.
+11. UPI selection works.
+12. Quick Add works.
+13. History search works.
+14. History filters work.
+15. Sorting works.
+16. Editing works.
+17. Deletion works safely.
+18. Edited markers appear correctly.
+19. Reports are accurate.
+20. Currency formatting works.
+21. Light and dark themes work.
+22. App lock works.
+23. CSV export works.
+24. Local data survives restarts and application upgrades.
+25. Offline operation works.
+26. Optional cloud synchronization works securely if included in the release.
+27. Database integrity is preserved.
+28. No known critical or high-severity defects remain.
+29. Required automated tests pass.
+30. Physical-device testing is complete.
+31. Accessibility is evaluated.
+32. Performance is validated.
+33. Documentation is complete.
+
+---
+
+# SECTION 28 — FINAL INSTRUCTIONS TO THE NEW DEVELOPMENT CHAT
+
+You are now authorized to proceed with the project.
+
+Do not spend additional time repeating the requirements discussion.
+
+Start with Milestone 1.
+
+Your first response must:
+
+1. Confirm that you understand this complete specification.
+2. Identify the actual development environment requirements.
+3. Provide exact macOS terminal commands.
+4. Initialize the Expo React Native TypeScript project.
+5. Configure the project correctly.
+6. Explain the folder structure.
+7. Establish Git and GitHub foundations.
+8. Set up linting, formatting and testing.
+9. Verify that the application launches.
+10. Report the actual result.
+
+The product owner prefers commands that can be copied and executed directly.
+
+Do not provide unnecessarily complicated shell instructions.
+
+Do not require an Android emulator unless necessary.
+
+Prefer a physical Android device for testing.
+
+Maintain a milestone checklist throughout development.
+
+When each milestone is complete, provide:
+
+- What was implemented.
+- Files created or modified.
+- Commands executed.
+- Tests executed.
+- Actual test results.
+- Known limitations.
+- Next milestone.
+
+If a test fails, investigate and fix it before declaring the milestone complete.
+
+Do not provide disconnected code snippets when a complete file or working implementation is required.
+
+Do not overwrite existing working code without inspecting it.
+
+Do not invent test results.
+
+---
+
+# FINAL DECLARATION
+
+We are building a privacy-focused, lightweight, open-source expense tracker using:
+
+**React Native + TypeScript + Expo + SQLite + optional user-owned Supabase synchronization.**
+
+The application must be:
+
+- Simple.
+- Fast.
+- Accessible.
+- Reliable.
+- Lightweight.
+- Visually polished.
+- Offline-capable.
+- Privacy-focused.
+- Extensible.
+- Open source.
+
+The most important principle is:
+
+**Recording an expense must never feel like a chore.**
+
+Users should be able to record expenses within seconds and revisit their financial history with detailed, understandable reports.
+
+This document represents the complete product direction and development handoff.
+
+**PRODUCT SCOPE: APPROVED**
+
+**TECHNOLOGY: REACT NATIVE + TYPESCRIPT + EXPO**
+
+**DEVELOPMENT AUTHORIZATION: APPROVED**
+
+**NEXT ACTION: BEGIN MILESTONE 1 — PROJECT FOUNDATION.**

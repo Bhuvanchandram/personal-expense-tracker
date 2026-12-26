@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Personal Expense Tracker",
+    "slug": "personal-expense-tracker",
+    "scheme": "expense-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-local-authentication",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "android": {
+  "package": "com.bhuvanchandra.expensetracker",
+  "permissions": [],
+  "blockedPermissions": [
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.VIBRATE"
+  ]
+}
+  }
+}
