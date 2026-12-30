@@ -76,11 +76,16 @@ export async function addEventExpense(db:SQLiteDatabase,eventId:string,input:Eve
 export async function listEventExpenses(db:SQLiteDatabase,eventId:string) {
   return db.getAllAsync('SELECT e.*,p.name AS payer_name,c.name AS category_name FROM split_event_expenses e JOIN split_event_participants p ON p.id=e.payer_id LEFT JOIN split_event_categories c ON c.id=e.category_id WHERE e.event_id=? AND e.deleted_at IS NULL ORDER BY e.occurred_at DESC,e.created_at DESC',eventId);
 }
-export async function getEventLedger(db:SQLiteDatabase,eventId:string) {
+async function loadEventLedgerInputs(db:SQLiteDatabase,eventId:string) {
   const people=await listEventParticipants(db,eventId);
   const rows=await db.getAllAsync<{payer_id:string;amount_minor:number;allocations_json:string}>(`SELECT e.payer_id,e.amount_minor,(SELECT json_group_array(json_object('participantId',a.participant_id,'shareMinor',a.share_minor)) FROM split_event_allocations a WHERE a.expense_id=e.id) AS allocations_json FROM split_event_expenses e WHERE e.event_id=? AND e.deleted_at IS NULL`,eventId);
+  const settlementRows=await db.getAllAsync<{from_participant_id:string;to_participant_id:string;amount_minor:number}>('SELECT from_participant_id,to_participant_id,amount_minor FROM split_event_settlements WHERE event_id=? AND status=\'confirmed\' ORDER BY paid_at ASC,created_at ASC,id ASC',eventId);
   const expenses:ExpenseForLedger[]=rows.map(r=>({payerId:r.payer_id,totalMinor:r.amount_minor,allocations:JSON.parse(r.allocations_json||'[]') as Allocation[]}));
-  const balances=calculateBalances(people.map(p=>p.id),expenses);
+  return {people,expenses,settlements:settlementRows.map(r=>({fromParticipantId:r.from_participant_id,toParticipantId:r.to_participant_id,amountMinor:r.amount_minor}))};
+}
+export async function getEventLedger(db:SQLiteDatabase,eventId:string) {
+  const {people,expenses,settlements}=await loadEventLedgerInputs(db,eventId);
+  const balances=calculateBalances(people.map(p=>p.id),expenses,settlements);
   return {balances:balances.map(b=>({...b,name:people.find(p=>p.id===b.participantId)?.name??'Unknown'})),suggestedSettlements:simplifySettlements(balances)};
 }
 export async function recordEventSettlement(db:SQLiteDatabase,input:{eventId:string;fromParticipantId:string;toParticipantId:string;amountMinor:number;paidAt:string;paymentMethod?:string;notes?:string}) {
@@ -88,10 +93,12 @@ export async function recordEventSettlement(db:SQLiteDatabase,input:{eventId:str
   if(input.fromParticipantId===input.toParticipantId) throw new Error('A participant cannot repay themselves.');
   if(!input.paidAt) throw new Error('Repayment date is required.');
   const event=await getSplitEvent(db,input.eventId); if(!event||event.status==='archived') throw new Error('This event cannot accept repayments.');
-  const people=await listEventParticipants(db,input.eventId),ids=new Set(people.map(p=>p.id));
-  if(!ids.has(input.fromParticipantId)||!ids.has(input.toParticipantId)) throw new Error('Both participants must belong to this event.');
   const settlementId=uuid(),now=timestamp();
   await db.withTransactionAsync(async()=>{
+    const {people,expenses,settlements}=await loadEventLedgerInputs(db,input.eventId);
+    const ids=new Set(people.map(p=>p.id));
+    if(!ids.has(input.fromParticipantId)||!ids.has(input.toParticipantId)) throw new Error('Both participants must belong to this event.');
+    calculateBalances(people.map(p=>p.id),expenses,[...settlements,{fromParticipantId:input.fromParticipantId,toParticipantId:input.toParticipantId,amountMinor:input.amountMinor}]);
     await db.runAsync("INSERT INTO split_event_settlements(id,event_id,from_participant_id,to_participant_id,amount_minor,paid_at,payment_method,notes,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?, 'confirmed',?,?)",settlementId,input.eventId,input.fromParticipantId,input.toParticipantId,input.amountMinor,input.paidAt,input.paymentMethod?.trim()??'',input.notes?.trim()??'',now,now);
     await writeAudit(db,input.eventId,'settlement.recorded','settlement',settlementId,undefined,input);
     await db.runAsync('UPDATE split_events SET updated_at=? WHERE id=?',now,input.eventId);

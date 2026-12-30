@@ -6,7 +6,7 @@ import {
   simplifySettlements,
 } from './split2';
 
-describe('Split 2.0 allocation engine', () => {
+describe('Split 2.0 allocation and settlement engine', () => {
   it('distributes remainder paise deterministically for equal splits', () => {
     expect(allocateEqual(100, ['a', 'b', 'c'])).toEqual([
       { participantId: 'a', shareMinor: 34 },
@@ -80,5 +80,28 @@ describe('Split 2.0 allocation engine', () => {
       { participantId: 'a', paidMinor: 100, shareMinor: 0, netMinor: 100 },
       { participantId: 'b', paidMinor: 0, shareMinor: 0, netMinor: -50 },
     ])).toThrow('Net balances must sum to zero before settlement.');
+  });
+
+  it('reduces both parties outstanding balances after a partial repayment', () => {
+    const balances = calculateBalances(['a', 'b'], [{ payerId: 'a', totalMinor: 1000, allocations: [{ participantId: 'b', shareMinor: 1000 }] }], [{ fromParticipantId: 'b', toParticipantId: 'a', amountMinor: 400 }]);
+    expect(balances.map(({ participantId, netMinor }) => ({ participantId, netMinor }))).toEqual([{ participantId: 'a', netMinor: 600 }, { participantId: 'b', netMinor: -600 }]);
+    expect(simplifySettlements(balances)).toEqual([{ fromParticipantId: 'b', toParticipantId: 'a', amountMinor: 600 }]);
+  });
+
+  it('supports multiple partial repayments and preserves the remaining balance', () => {
+    const expenses = [{ payerId: 'a', totalMinor: 1000, allocations: [{ participantId: 'b', shareMinor: 1000 }] }];
+    const settlements = [{ fromParticipantId: 'b', toParticipantId: 'a', amountMinor: 250 }, { fromParticipantId: 'b', toParticipantId: 'a', amountMinor: 300 }];
+    expect(calculateBalances(['a', 'b'], expenses, settlements).map((item) => item.netMinor)).toEqual([450, -450]);
+  });
+
+  it('rejects repayment greater than the remaining debt or credit', () => {
+    const expenses = [{ payerId: 'a', totalMinor: 1000, allocations: [{ participantId: 'b', shareMinor: 1000 }] }];
+    expect(() => calculateBalances(['a', 'b'], expenses, [{ fromParticipantId: 'b', toParticipantId: 'a', amountMinor: 1001 }])).toThrow('Repayment exceeds the outstanding amount between these participants.');
+  });
+
+  it('rejects repayment in the wrong direction and unknown participants', () => {
+    const expenses = [{ payerId: 'a', totalMinor: 1000, allocations: [{ participantId: 'b', shareMinor: 1000 }] }];
+    expect(() => calculateBalances(['a', 'b'], expenses, [{ fromParticipantId: 'a', toParticipantId: 'b', amountMinor: 100 }])).toThrow('Repayment must go from a participant who owes money to one who is owed money.');
+    expect(() => calculateBalances(['a', 'b'], expenses, [{ fromParticipantId: 'b', toParticipantId: 'unknown', amountMinor: 100 }])).toThrow('Settlement participants must belong to the event.');
   });
 });

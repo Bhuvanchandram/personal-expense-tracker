@@ -30,6 +30,12 @@ export type SettlementTransfer = {
   amountMinor: number;
 };
 
+export type SettlementPayment = {
+  fromParticipantId: string;
+  toParticipantId: string;
+  amountMinor: number;
+};
+
 function assertPositiveSafeInteger(value: number, label: string): void {
   if (!Number.isSafeInteger(value) || value <= 0) {
     throw new Error(`${label} must be a positive safe integer in minor currency units.`);
@@ -97,7 +103,11 @@ export function allocateExact(totalMinor: number, entries: AllocationInput[]): A
   return allocations;
 }
 
-export function calculateBalances(participantIds: string[], expenses: ExpenseForLedger[]): Balance[] {
+export function calculateBalances(
+  participantIds: string[],
+  expenses: ExpenseForLedger[],
+  settlements: SettlementPayment[] = [],
+): Balance[] {
   if (new Set(participantIds).size !== participantIds.length || participantIds.some((id) => !id.trim())) {
     throw new Error('Participant IDs must be non-empty and unique.');
   }
@@ -113,9 +123,26 @@ export function calculateBalances(participantIds: string[], expenses: ExpenseFor
       balance.shareMinor += allocation.shareMinor;
     }
   }
+  const net = new Map(participantIds.map((id) => {
+    const balance = balances.get(id)!;
+    return [id, balance.paidMinor - balance.shareMinor] as const;
+  }));
+  for (const settlement of settlements) {
+    if (!Number.isSafeInteger(settlement.amountMinor) || settlement.amountMinor <= 0) {
+      throw new Error('Settlement amounts must be positive safe integers in minor units.');
+    }
+    if (settlement.fromParticipantId === settlement.toParticipantId) throw new Error('A participant cannot repay themselves.');
+    const fromBalance = net.get(settlement.fromParticipantId);
+    const toBalance = net.get(settlement.toParticipantId);
+    if (fromBalance === undefined || toBalance === undefined) throw new Error('Settlement participants must belong to the event.');
+    if (fromBalance >= 0 || toBalance <= 0) throw new Error('Repayment must go from a participant who owes money to one who is owed money.');
+    if (settlement.amountMinor > Math.min(-fromBalance, toBalance)) throw new Error('Repayment exceeds the outstanding amount between these participants.');
+    net.set(settlement.fromParticipantId, fromBalance + settlement.amountMinor);
+    net.set(settlement.toParticipantId, toBalance - settlement.amountMinor);
+  }
   return participantIds.map((participantId) => {
     const balance = balances.get(participantId)!;
-    return { participantId, ...balance, netMinor: balance.paidMinor - balance.shareMinor };
+    return { participantId, ...balance, netMinor: net.get(participantId)! };
   });
 }
 
