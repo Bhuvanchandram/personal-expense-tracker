@@ -113,6 +113,26 @@ export async function migrate(db: SQLiteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_split_people ON split_participants(split_id);
   `);
 
+
+  // V6 / Orvyn Split 2.0: additive event ledger. All V5 tables and rows remain intact.
+  await db.execAsync(`
+    CREATE TABLE IF NOT EXISTS split_events (id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL CHECK(length(trim(title)) > 0),currency TEXT NOT NULL DEFAULT 'INR',status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','completed','settled','archived')),starts_on TEXT,ends_on TEXT,notes TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,updated_at TEXT NOT NULL,completed_at TEXT,settled_at TEXT,archived_at TEXT);
+    CREATE TABLE IF NOT EXISTS split_event_participants (id TEXT PRIMARY KEY NOT NULL,event_id TEXT NOT NULL,name TEXT NOT NULL CHECK(length(trim(name)) > 0),is_organiser INTEGER NOT NULL DEFAULT 0 CHECK(is_organiser IN (0,1)),is_active INTEGER NOT NULL DEFAULT 1 CHECK(is_active IN (0,1)),created_at TEXT NOT NULL,updated_at TEXT NOT NULL,FOREIGN KEY(event_id) REFERENCES split_events(id) ON DELETE CASCADE,UNIQUE(event_id,name));
+    CREATE TABLE IF NOT EXISTS split_event_categories (id TEXT PRIMARY KEY NOT NULL,event_id TEXT NOT NULL,name TEXT NOT NULL CHECK(length(trim(name)) > 0),icon TEXT NOT NULL DEFAULT 'pricetag-outline',created_at TEXT NOT NULL,FOREIGN KEY(event_id) REFERENCES split_events(id) ON DELETE CASCADE,UNIQUE(event_id,name));
+    CREATE TABLE IF NOT EXISTS split_event_expenses (id TEXT PRIMARY KEY NOT NULL,event_id TEXT NOT NULL,title TEXT NOT NULL CHECK(length(trim(title)) > 0),amount_minor INTEGER NOT NULL CHECK(amount_minor > 0),currency TEXT NOT NULL,payer_id TEXT NOT NULL,category_id TEXT,split_method TEXT NOT NULL CHECK(split_method IN ('equal','custom','exact','percentage')),occurred_at TEXT NOT NULL,notes TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,updated_at TEXT NOT NULL,deleted_at TEXT,FOREIGN KEY(event_id) REFERENCES split_events(id) ON DELETE CASCADE,FOREIGN KEY(payer_id) REFERENCES split_event_participants(id) ON DELETE RESTRICT,FOREIGN KEY(category_id) REFERENCES split_event_categories(id) ON DELETE SET NULL);
+    CREATE TABLE IF NOT EXISTS split_event_allocations (id TEXT PRIMARY KEY NOT NULL,expense_id TEXT NOT NULL,participant_id TEXT NOT NULL,share_minor INTEGER NOT NULL CHECK(share_minor >= 0),share_percent REAL NOT NULL DEFAULT 0 CHECK(share_percent >= 0),created_at TEXT NOT NULL,FOREIGN KEY(expense_id) REFERENCES split_event_expenses(id) ON DELETE CASCADE,FOREIGN KEY(participant_id) REFERENCES split_event_participants(id) ON DELETE RESTRICT,UNIQUE(expense_id,participant_id));
+    CREATE TABLE IF NOT EXISTS split_event_settlements (id TEXT PRIMARY KEY NOT NULL,event_id TEXT NOT NULL,from_participant_id TEXT NOT NULL,to_participant_id TEXT NOT NULL,amount_minor INTEGER NOT NULL CHECK(amount_minor > 0),paid_at TEXT NOT NULL,payment_method TEXT NOT NULL DEFAULT '',notes TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('pending','confirmed','voided')),created_at TEXT NOT NULL,updated_at TEXT NOT NULL,FOREIGN KEY(event_id) REFERENCES split_events(id) ON DELETE CASCADE,FOREIGN KEY(from_participant_id) REFERENCES split_event_participants(id) ON DELETE RESTRICT,FOREIGN KEY(to_participant_id) REFERENCES split_event_participants(id) ON DELETE RESTRICT,CHECK(from_participant_id <> to_participant_id));
+    CREATE TABLE IF NOT EXISTS split_event_receipts (id TEXT PRIMARY KEY NOT NULL,expense_id TEXT NOT NULL,local_uri TEXT NOT NULL,mime_type TEXT NOT NULL DEFAULT 'image/jpeg',file_name TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,expires_at TEXT NOT NULL,FOREIGN KEY(expense_id) REFERENCES split_event_expenses(id) ON DELETE CASCADE);
+    CREATE TABLE IF NOT EXISTS split_event_audit (id TEXT PRIMARY KEY NOT NULL,event_id TEXT NOT NULL,action TEXT NOT NULL,entity_type TEXT NOT NULL,entity_id TEXT NOT NULL,before_json TEXT,after_json TEXT,created_at TEXT NOT NULL,FOREIGN KEY(event_id) REFERENCES split_events(id) ON DELETE CASCADE);
+    CREATE INDEX IF NOT EXISTS idx_split_events_status ON split_events(status,updated_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_split_event_people ON split_event_participants(event_id,is_active);
+    CREATE INDEX IF NOT EXISTS idx_split_event_expenses ON split_event_expenses(event_id,occurred_at);
+    CREATE INDEX IF NOT EXISTS idx_split_event_expense_allocations ON split_event_allocations(expense_id);
+    CREATE INDEX IF NOT EXISTS idx_split_event_settlements ON split_event_settlements(event_id,paid_at);
+    CREATE INDEX IF NOT EXISTS idx_split_event_audit ON split_event_audit(event_id,created_at);
+    CREATE INDEX IF NOT EXISTS idx_split_event_receipt_expiry ON split_event_receipts(expires_at);
+  `);
+
   const count = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM categories');
   if ((count?.n ?? 0) === 0) {
     const defaults = [
