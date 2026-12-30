@@ -118,3 +118,8 @@ export async function setSplitEventStatus(db:SQLiteDatabase,eventId:string,next:
 export async function getEventAudit(db:SQLiteDatabase,eventId:string) {
   return db.getAllAsync('SELECT * FROM split_event_audit WHERE event_id=? ORDER BY created_at DESC',eventId);
 }
+export async function listEventSettlements(db:SQLiteDatabase,eventId:string) {
+  return db.getAllAsync<{id:string;from_participant_id:string;to_participant_id:string;amount_minor:number;paid_at:string;payment_method:string;notes:string;status:string}>(
+    'SELECT s.*,f.name AS from_name,t.name AS to_name FROM split_event_settlements s JOIN split_event_participants f ON f.id=s.from_participant_id JOIN split_event_participants t ON t.id=s.to_participant_id WHERE s.event_id=? ORDER BY s.paid_at DESC,s.created_at DESC',eventId
+  );
+}
