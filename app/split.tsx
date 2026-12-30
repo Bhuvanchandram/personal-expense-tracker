@@ -270,7 +270,7 @@ function SplitReceipt({
             color: '#1469B8',
           }}
         >
-          {APP_WEBSITE_URL}
+          Orvyn · Own Every Rupee.
         </Text>
 
         <Text
@@ -290,7 +290,7 @@ function SplitReceipt({
             color: '#1469B8',
           }}
         >
-          {APP_APK_URL}
+          
         </Text>
       </View>
     </View>
