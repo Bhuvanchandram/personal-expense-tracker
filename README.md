@@ -1,80 +1,127 @@
-# Personal Expense Tracker — V4 beta
+# Orvyn — Personal Expense Tracker
 
-A local-first Android expense tracker built with React Native, TypeScript, Expo SDK 54 and SQLite. This V4 beta builds on the V3 project while preserving its local database.
+**Tagline:** Own Every Rupee.
 
-## V4 additions
+Orvyn is an Android-first, local-first personal expense tracker built with React Native, TypeScript, Expo and SQLite. It is designed to make everyday expense logging quick while keeping financial data on the user's device by default.
 
-- **Payment hierarchy and marks:** UPI, Cash, Debit Card and Credit Card are clearly shown as parent groups. UPI apps and saved card nicknames appear as sub-options. Google Pay, PhonePe and Paytm marks are bundled as local SVG paths from Simple Icons, so they render offline; BHIM and payment-group marks are locally drawn. These are identification marks only, not payment integrations or official transaction buttons.
-- **Profile and attribution:** expanded illustrated profile choices and a clickable “Developed by Bhuvanchandra M” credit linking to the developer's GitHub profile.
-- **Split a bill (beta):** equal, custom-amount and percentage allocation; multiple participants; add/remove friends; category selection; shareable summary. Only the user's share is inserted into the ordinary `transactions` table. Friends' shares are stored separately and excluded from personal expense totals and reports.
-- **Share promotion:** The split preview is rendered to a PNG receipt and shared with an image plus a caption containing `Split sorted by Personal Expense Tracker`, the app website and APK release links. The user chooses WhatsApp or another sharing destination; no messages are sent automatically. This uses native modules, so use an installed development/preview build rather than Expo Go. `react-native-svg` renders the bundled brand paths.
-- **Personal Supabase backup:** each user supplies their own Supabase project URL, anon/publishable key and Auth account. Backups go directly to that project. No developer-operated central financial database or service-role key is used.
-- **GitHub Pages starter:** website files and deployment workflow included.
-- **Open-source preparation:** MIT licence, privacy notice, security/contribution docs and release checklist.
+## Current project status
 
-## Start the app
+- **Product:** Orvyn (repository history may still use Personal Expense Tracker).
+- **Platform:** Android-first.
+- **Branch in active development:** `v6-split2-settlement-engine`.
+- **Storage:** Local SQLite; optional backup to a Supabase project controlled by the user.
+- **Distribution:** Signed Android APK through GitHub Actions and GitHub Releases.
+- **Google Play:** Not required for the current distribution workflow.
 
-Use Node.js 22 and npm. From the project folder:
+This branch contains the V6 Split 2.0 settlement-engine work. It is not a declaration that every item in the full product specification is complete. See [Split 2.0 specification](docs/SPLIT-2.0-SPEC.md), [V6 implementation status](docs/V6-IMPLEMENTATION-AND-TEST-STATUS.md) and [roadmap](docs/ROADMAP.md).
+
+## Features
+
+### Personal expense tracking
+
+- Local SQLite-backed expense records.
+- Home, history, reports and profile/settings experiences.
+- Expense categories and payment-method selection.
+- CSV export and user-configured Supabase backup.
+- Dark/light appearance support.
+- Existing personal expense records remain separate from group expense allocations.
+
+### Split a bill and Split 2.0
+
+The original split flow supports equal, custom-amount and percentage allocation, participant management and a shareable receipt preview.
+
+The V6 Split 2.0 work adds an organiser-managed event ledger, including:
+
+- Events with named participants and event-specific categories.
+- Equal, custom/exact amount and percentage allocations.
+- Independent payer and beneficiary selection (the payer can be excluded from the split).
+- Integer minor-unit (paise/cents) calculations and balance conservation.
+- Participant balances and simplified settlement suggestions.
+- Full and partial repayment recording with validation.
+- Repayment history and audit entries.
+- SQLite service and integration coverage.
+
+The Split 2.0 specification also describes further planned capabilities. Do not assume every specified export, receipt, recurrence, sync, widget or audit feature is already shipped; consult the V6 status document.
+
+## Development
+
+Use Node.js 22 and npm. From the repository root:
 
 ```bash
-npm install
+npm ci
 npm run typecheck
-npm run lint
 npm test
+npm run lint
 npx expo-doctor
-npx expo run:android
+npx expo start --clear
 ```
 
-For a standalone Android preview APK, run `npm run build:apk` after configuring EAS. For local native compilation, run `npx expo run:android` after Android Studio and the Android SDK are configured. Do not scan this build with Expo Go: the PNG share flow requires the native modules to be compiled into the app.
+Open the project with a compatible Expo Go version for features supported by Expo Go. Native modules used by some sharing workflows require an installed native build; Expo Go does not contain every native dependency.
 
-The image-sharing feature uses native modules (`react-native-view-shot`, `react-native-share` and `react-native-svg`). Expo Go does not include all of these modules. Build and install the Android APK before testing image sharing:
+For a local native Android build, Android SDK tooling is required. The maintainer's release workflow builds on GitHub-hosted Ubuntu runners, so a local Android SDK is not required to produce the release APK.
 
-## Split a bill
+## Build and download an Android APK
 
-Open Home → Split a bill (beta), or Profile → Split a bill. Choose a category, enter the total and select:
+The repository includes the **Android Release** GitHub Actions workflow at `.github/workflows/android-build.yml`.
 
-- **Equally:** the bill is divided as evenly as possible; any leftover minor currency units are assigned to your share.
-- **By amount:** enter each participant's amount. The total must match the bill exactly.
-- **By percentage:** enter participant percentages totalling 100%.
+The workflow:
+1. Runs on manual dispatch or when a tag matching `v*` is pushed.
+2. Installs Node.js 22, Java 17 and Android SDK build tools.
+3. Restores the upload keystore from GitHub Actions secrets.
+4. Verifies the keystore, alias and signing credentials.
+5. Builds the release APK and verifies its signature.
+6. Uploads the APK as a workflow artifact (30-day retention).
+7. For tag-triggered runs, publishes a GitHub Release with the APK attached.
 
-The app saves one ordinary expense for your own share only. The split's full amount and each participant's share remain in separate split tables. The share action captures the receipt preview as a PNG and opens Android's native share sheet with the image and caption; choose WhatsApp if desired.
+### Trigger a tagged release
 
-## Supabase: use your own project
-
-1. Create a Supabase project that you control.
-2. Open its SQL Editor and run `supabase/setup.sql`.
-3. In the app, open Profile → Cloud backup.
-4. Enter the project URL and anon/publishable key. Never use a service-role key.
-5. Create a Supabase Auth account from the app; confirm the email if required.
-6. Enter your account credentials and choose **Back up to my Supabase**.
-
-Backup is a manual full snapshot, not continuous background sync. Restore replaces the local data on the device. Export a CSV before restoring. This first version does not merge concurrent changes from multiple devices or resolve conflicts; test with non-sensitive sample data first. RLS restricts the backup row to the authenticated user's `auth.uid()`.
-
-## Website and APK links
-
-`src/config.ts` contains the public website and latest APK release URLs. They currently assume this proposed repository slug:
-
-- `https://bhuvanchandram.github.io/personal-expense-tracker/`
-- `https://github.com/Bhuvanchandram/personal-expense-tracker/releases/latest`
-
-These are proposed paths, not verified live destinations. Create the public repository, enable GitHub Pages using Actions, publish an APK release, and update `src/config.ts` if the repository name differs before sharing summaries with friends.
-
-To build an Android preview APK, configure an Expo/EAS account and run:
+First ensure the intended feature branch and commit are checked out and tested. Then create and push a **new, unused** version tag:
 
 ```bash
-npm run build:apk
+git checkout v6-split2-settlement-engine
+git pull --ff-only origin v6-split2-settlement-engine
+git log -1 --oneline
+
+# Replace the example tag with a new version not already present.
+git tag -a v1.0.0-rc.8 -m "Orvyn Android release candidate"
+git push origin v1.0.0-rc.8
 ```
 
-Upload the resulting APK to the repository's GitHub Releases page. The share summary links to the latest release.
+A tag points to the commit at which it was created. If a tag already exists, do not assume it points to the current branch head. Check it before relying on it; use a new tag for a new build rather than force-moving a published tag.
 
-## Data preservation
+Monitor the [GitHub Actions runs](https://github.com/Bhuvanchandram/personal-expense-tracker/actions). After a successful tagged build, download the APK from the [GitHub Releases page](https://github.com/Bhuvanchandram/personal-expense-tracker/releases).
 
-V4 keeps the existing database filename `expenses-v1.db`. Its migration adds only `split_expenses` and `split_participants` tables and indexes. It does not drop or recreate existing transactions, categories, payment methods or settings. Keep a V3 backup and export CSV before installing any beta build.
+### Required GitHub Actions secrets
 
-## Legal and privacy
+The Android Release workflow expects these repository secrets:
 
-The project uses the MIT licence. Brand marks are included for identification only; the respective brands retain their trademarks. Review each provider's brand requirements before public distribution. Google Pay's published guidance says to use its supplied logo/mark unmodified and notes approval requirements for production usage: https://developers.google.com/pay/india/api/android/brand-guidelines. Simple Icons usage and legal guidance: https://www.npmjs.com/package/simple-icons. See `LICENSE`, `PRIVACY.md`, `SECURITY.md` and `OPEN_SOURCE_RELEASE_CHECKLIST.md`. Third-party dependency licence inventory and final icon/brand asset review must be completed before public release. Google Pay, PhonePe, Paytm and other brand names/logos belong to their respective owners.
+- `ANDROID_UPLOAD_KEYSTORE_BASE64`
+- `ANDROID_UPLOAD_STORE_PASSWORD`
+- `ANDROID_UPLOAD_KEY_ALIAS`
+- `ANDROID_UPLOAD_KEY_PASSWORD`
 
-## Verification status
+Never commit the keystore, passwords or signing credentials to the repository. The workflow deliberately fails if the signing secrets are missing or invalid.
 
-This is a development beta, not a production-certified release. In the generation environment, 26 TypeScript/TSX files passed syntax transpilation and an SQLite simulation confirmed that an existing V3 transaction survives the additive V4 schema migration. `npm install` timed out, so full TypeScript typecheck, ESLint, Jest, Expo Doctor, Android runtime, Supabase RLS isolation and device-level split/WhatsApp tests have not been certified here. Run all checks on your Mac before installing.
+## User-owned Supabase backup
+
+Supabase backup is optional and uses a project and account controlled by the user. Follow the setup instructions in the app and the SQL setup file. Never use a Supabase service-role key in the client application. Review the backup/restore limitations before relying on it as the only copy of important data.
+
+## Privacy and security
+
+- Personal expense data is stored locally by default.
+- There is no developer-operated central financial database for ordinary app usage.
+- Do not store full card numbers, CVVs, PINs or banking passwords.
+- Do not commit personal transaction data or secrets.
+- Review [security and limitations](docs/SECURITY_AND_LIMITATIONS.md), the privacy notice and the applicable third-party asset licences before distributing builds.
+
+## Documentation
+
+- [Split 2.0 product and engineering specification](docs/SPLIT-2.0-SPEC.md)
+- [V6 implementation and test status](docs/V6-IMPLEMENTATION-AND-TEST-STATUS.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Security and limitations](docs/SECURITY_AND_LIMITATIONS.md)
+- [Project master handoff](docs/PROJECT_MASTER_HANDOFF.txt)
+
+## License
+
+See [LICENSE](LICENSE).
