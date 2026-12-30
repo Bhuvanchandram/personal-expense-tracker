@@ -5,7 +5,7 @@ import {useSQLiteContext} from 'expo-sqlite';
 import {Ionicons} from '@expo/vector-icons';
 import {Avatar,Card,Copy,Heading,Row,Screen,Button} from '@/components/ui';
 import {getSettings} from '@/lib/db';
-import {APP_NAME,DEVELOPER_NAME,DEVELOPER_GITHUB} from '@/config';
+import {DEVELOPER_NAME,DEVELOPER_GITHUB} from '@/config';
 import {useAppTheme} from '@/theme/theme';
 export default function Profile(){
  const db=useSQLiteContext(); const {colors}=useAppTheme(); const [profile,setProfile]=useState<any>({});
