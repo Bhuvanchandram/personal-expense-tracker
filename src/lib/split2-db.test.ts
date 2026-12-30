@@ -15,10 +15,10 @@ const expenseRows = [{
 }];
 
 function createDb(options?: {
-  settlements?: Array<{ from_participant_id: string; to_participant_id: string; amount_minor: number }>;
+  settlements?: { from_participant_id: string; to_participant_id: string; amount_minor: number }[];
   eventStatus?: string;
 }) {
-  const inserted: Array<{ sql: string; params: unknown[] }> = [];
+  const inserted: { sql: string; params: unknown[] }[] = [];
   const db = {
     getFirstAsync: jest.fn(async (sql: string) => {
       if (sql.includes('FROM split_events')) {
