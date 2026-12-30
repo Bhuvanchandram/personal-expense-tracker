@@ -32,11 +32,7 @@ import {
   getSplitPeople,
 } from '@/lib/split';
 
-import {
-  APP_NAME,
-  APP_WEBSITE_URL,
-  APP_APK_URL,
-} from '@/config';
+import { APP_NAME } from '@/config';
 
 import {
   formatMoney,
@@ -274,7 +270,7 @@ function SplitReceipt({
             color: '#1469B8',
           }}
         >
-          {APP_WEBSITE_URL}
+          Orvyn · Own Every Rupee.
         </Text>
 
         <Text
@@ -294,7 +290,7 @@ function SplitReceipt({
             color: '#1469B8',
           }}
         >
-          {APP_APK_URL}
+          
         </Text>
       </View>
     </View>

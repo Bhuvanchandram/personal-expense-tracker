@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Orvyn</title><desc id="desc">Geometric O monogram with rising financial bars in electric violet and blue.</desc>
+  <defs>
+    <linearGradient id="orvyn" x1="74" y1="78" x2="440" y2="432" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA"/><stop offset=".48" stop-color="#6557F5"/><stop offset="1" stop-color="#22C7F5"/></linearGradient>
+    <linearGradient id="bars" x1="170" y1="325" x2="345" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#5B55E7"/><stop offset="1" stop-color="#41D5F4"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#0B1020"/>
+  <path d="M256 66c-105 0-190 85-190 190s85 190 190 190 190-85 190-190S361 66 256 66Zm0 66c68.5 0 124 55.5 124 124s-55.5 124-124 124-124-55.5-124-124 55.5-124 124-124Z" fill="url(#orvyn)" fill-rule="evenodd"/>
+  <path d="M170 325v-62c0-9 7-16 16-16h25v78h-41Zm67 0V216c0-9 7-16 16-16h25v125h-41Zm67 0V171c0-9 7-16 16-16h25v170h-41Z" fill="url(#bars)"/>
+  <path d="M170 325h159" stroke="#D9F7FF" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/>
+</svg>
