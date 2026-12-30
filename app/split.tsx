@@ -32,11 +32,7 @@ import {
   getSplitPeople,
 } from '@/lib/split';
 
-import {
-  APP_NAME,
-  APP_WEBSITE_URL,
-  APP_APK_URL,
-} from '@/config';
+import { APP_NAME, APP_TAGLINE } from '@/config';
 
 import {
   formatMoney,
