@@ -11,6 +11,7 @@ Use this skill when making changes in this repository.
 
 - Always read the root `AGENTS.md`.
 - Read `docs/agent-memory.md` for project constraints and recent historical context.
+- Read `docs/agent-code-map.md` to identify the likely entry points; do not read every mapped file.
 - Then inspect only the files relevant to the requested task. Do not load the entire repository or conversation unless the task genuinely spans it.
 - Treat the checked-out source and current GitHub state as authoritative. Memory can be stale.
 
@@ -107,6 +108,8 @@ A check is only "passed" if it was executed and its result was inspected. Distin
 - Do not create duplicate issues; search existing issues first.
 
 ## 6. Token and context efficiency
+
+Use the code map as a router, not a checklist. The default is one target screen/module, its direct helper/service, and the relevant test(s). Expand only when the dependency path or regression risk requires it. Avoid loading the master handoff, all screens, or the full database layer for a narrow UI task.
 
 - Start with the root instructions and the relevant memory section; do not paste this skill into every prompt.
 - Search for exact symbols/terms before opening large files.
