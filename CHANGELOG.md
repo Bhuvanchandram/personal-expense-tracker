@@ -1,6 +1,7 @@
 # Changelog
 
 ## 3.0.0
+
 - Rebuilt bottom navigation with Home, History, central Add, Reports and Profile.
 - Added a dedicated Profile tab.
 - Added grouped payment methods and default UPI app options (Google Pay, PhonePe, Paytm, BHIM), Cash, Debit Card and Credit Card.
@@ -13,18 +14,19 @@
 - Replaced several technical error messages with plain-language prompts.
 
 ## 2.0.0
+
 - V2 onboarding, themes, dashboard and settings.
 
-
 ## 4.0.0-beta
+
 - Added split-bill beta: equal, custom amount and percentage allocation; multiple participants; personal share alone enters transactions; shareable WhatsApp-ready summary.
 - Added optional per-user Supabase snapshot backup and restore using Supabase Auth, anon key and RLS.
 - Added SQL setup script, GitHub Pages starter site and deployment workflow.
 - Added developer attribution and GitHub profile link.
 - Added split tables through additive SQLite migration; existing transaction schema is retained.
 
-
 ## V4.0.1 — visual and sharing corrections
+
 - Added clear parent payment group cards and more recognizable locally rendered UPI brand marks.
 - Applied active theme colours to split headings, labels, inputs, allocation totals and validation copy.
 - Replaced the text-only split summary with a PNG receipt preview and image-plus-caption native share flow.

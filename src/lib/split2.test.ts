@@ -30,35 +30,56 @@ describe('Split 2.0 allocation engine', () => {
   });
 
   it('accepts exact allocations only when they sum to the bill', () => {
-    expect(allocateExact(1000, [
-      { participantId: 'a', amountMinor: 250 },
-      { participantId: 'b', amountMinor: 750 },
-    ])).toEqual([
+    expect(
+      allocateExact(1000, [
+        { participantId: 'a', amountMinor: 250 },
+        { participantId: 'b', amountMinor: 750 },
+      ]),
+    ).toEqual([
       { participantId: 'a', shareMinor: 250 },
       { participantId: 'b', shareMinor: 750 },
     ]);
-    expect(() => allocateExact(1000, [
-      { participantId: 'a', amountMinor: 200 },
-      { participantId: 'b', amountMinor: 700 },
-    ])).toThrow('Participant shares must add up exactly to the expense total.');
+    expect(() =>
+      allocateExact(1000, [
+        { participantId: 'a', amountMinor: 200 },
+        { participantId: 'b', amountMinor: 700 },
+      ]),
+    ).toThrow('Participant shares must add up exactly to the expense total.');
   });
 
   it('rejects percentages that do not total 100', () => {
-    expect(() => allocateByPercentage(100, [
-      { participantId: 'a', percentage: 50 },
-      { participantId: 'b', percentage: 40 },
-    ])).toThrow('Percentages must add up to 100.');
+    expect(() =>
+      allocateByPercentage(100, [
+        { participantId: 'a', percentage: 50 },
+        { participantId: 'b', percentage: 40 },
+      ]),
+    ).toThrow('Percentages must add up to 100.');
   });
 
   it('allows the payer to be excluded from the participants sharing an expense', () => {
-    const balances = calculateBalances(['payer', 'guest'], [{
-      payerId: 'payer',
-      totalMinor: 1000,
-      allocations: [{ participantId: 'guest', shareMinor: 1000 }],
-    }]);
+    const balances = calculateBalances(
+      ['payer', 'guest'],
+      [
+        {
+          payerId: 'payer',
+          totalMinor: 1000,
+          allocations: [{ participantId: 'guest', shareMinor: 1000 }],
+        },
+      ],
+    );
     expect(balances).toEqual([
-      { participantId: 'payer', paidMinor: 1000, shareMinor: 0, netMinor: 1000 },
-      { participantId: 'guest', paidMinor: 0, shareMinor: 1000, netMinor: -1000 },
+      {
+        participantId: 'payer',
+        paidMinor: 1000,
+        shareMinor: 0,
+        netMinor: 1000,
+      },
+      {
+        participantId: 'guest',
+        paidMinor: 0,
+        shareMinor: 1000,
+        netMinor: -1000,
+      },
     ]);
   });
 
@@ -76,9 +97,11 @@ describe('Split 2.0 allocation engine', () => {
   });
 
   it('rejects unbalanced settlement input', () => {
-    expect(() => simplifySettlements([
-      { participantId: 'a', paidMinor: 100, shareMinor: 0, netMinor: 100 },
-      { participantId: 'b', paidMinor: 0, shareMinor: 0, netMinor: -50 },
-    ])).toThrow('Net balances must sum to zero before settlement.');
+    expect(() =>
+      simplifySettlements([
+        { participantId: 'a', paidMinor: 100, shareMinor: 0, netMinor: 100 },
+        { participantId: 'b', paidMinor: 0, shareMinor: 0, netMinor: -50 },
+      ]),
+    ).toThrow('Net balances must sum to zero before settlement.');
   });
 });
