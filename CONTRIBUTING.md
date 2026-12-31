@@ -32,7 +32,9 @@ If `format:check` is not yet available in the current branch, run `npx prettier 
 4. Link the related issue and include test evidence, screenshots for UI changes, and migration notes where applicable.
 5. Address review feedback and ensure all required CI checks pass.
 
-All changes require at least one approval from an authorised reviewer other than the PR author. The maintainer merges approved PRs using squash merge only. Do not push directly to `main`.
+Contributor-authored PRs require at least one approval from an authorised reviewer other than the PR author. For owner-authored PRs, the repository owner may use the configured owner exception for the review requirement; this is not a formal self-approval and must not bypass CI or security checks. The maintainer merges approved PRs using squash merge only. Do not push directly to `main`.
+
+All CI checks must pass before merge, except for one narrowly scoped, documented waiver: an npm audit check may be temporarily waived only when its failure is exclusively due to an npm audit security advisory. The PR must document the advisory and risk assessment and link a remediation issue with an owner and target date. Every other check—including typecheck, tests, lint, formatting, CodeQL, dependency review, and build checks—must pass. An audit waiver does not resolve the vulnerability; it must be tracked to remediation.
 
 ## Data safety and security
 
