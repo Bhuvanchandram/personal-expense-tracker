@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Alert,
@@ -26,18 +25,11 @@ import {
 } from '@/components/ui';
 
 import { getSettings, listCategories } from '@/lib/db';
-import {
-  saveSplit,
-  listSplits,
-  getSplitPeople,
-} from '@/lib/split';
+import { saveSplit, listSplits, getSplitPeople } from '@/lib/split';
 
 import { APP_NAME } from '@/config';
 
-import {
-  formatMoney,
-  parseAmount,
-} from '@/lib/types';
+import { formatMoney, parseAmount } from '@/lib/types';
 
 import { useAppTheme } from '@/theme/theme';
 
@@ -96,11 +88,7 @@ function SplitReceipt({
             marginBottom: 8,
           }}
         >
-          <Ionicons
-            name="receipt-outline"
-            size={25}
-            color="#137A51"
-          />
+          <Ionicons name="receipt-outline" size={25} color="#137A51" />
         </View>
 
         <Text
@@ -289,9 +277,7 @@ function SplitReceipt({
             fontWeight: '700',
             color: '#1469B8',
           }}
-        >
-          
-        </Text>
+        ></Text>
       </View>
     </View>
   );
@@ -303,9 +289,7 @@ export default function SplitScreen() {
 
   const receiptRef = useRef<any>(null);
 
-  const [mode, setMode] = useState<
-    'equal' | 'amount' | 'percent'
-  >('equal');
+  const [mode, setMode] = useState<'equal' | 'amount' | 'percent'>('equal');
 
   const [title, setTitle] = useState('Meal');
   const [total, setTotal] = useState('1000');
@@ -324,10 +308,7 @@ export default function SplitScreen() {
   const [saving, setSaving] = useState(false);
   const [sharing, setSharing] = useState(false);
 
-  const [
-    shareOverride,
-    setShareOverride,
-  ] = useState<{
+  const [shareOverride, setShareOverride] = useState<{
     data: ReceiptData;
     participants: ReceiptPerson[];
   } | null>(null);
@@ -345,24 +326,19 @@ export default function SplitScreen() {
       setCategories(cats);
 
       setCategoryId(
-        cats.find(
-          (c) => c.name.toLowerCase() === 'food'
-        )?.id ?? cats[0]?.id ?? ''
+        cats.find((c) => c.name.toLowerCase() === 'food')?.id ??
+          cats[0]?.id ??
+          '',
       );
 
-      const name = [
-        settings?.first_name,
-        settings?.last_name,
-      ]
-        .filter(Boolean)
-        .join(' ') || 'You';
+      const name =
+        [settings?.first_name, settings?.last_name].filter(Boolean).join(' ') ||
+        'You';
 
       setPeople((current) =>
         current.map((person, index) =>
-          index === 0
-            ? { ...person, name }
-            : person
-        )
+          index === 0 ? { ...person, name } : person,
+        ),
       );
 
       setHistory(await listSplits(db));
@@ -375,22 +351,16 @@ export default function SplitScreen() {
     if (!people.length) return [];
 
     if (mode === 'equal') {
-      const each = Math.floor(
-        totalMinor / people.length
-      );
+      const each = Math.floor(totalMinor / people.length);
 
       return people.map((person, index) => {
         const share =
-          index === 0
-            ? totalMinor - each * (people.length - 1)
-            : each;
+          index === 0 ? totalMinor - each * (people.length - 1) : each;
 
         return {
           ...person,
           share,
-          percent: totalMinor
-            ? (share / totalMinor) * 100
-            : 0,
+          percent: totalMinor ? (share / totalMinor) * 100 : 0,
         };
       });
     }
@@ -402,26 +372,21 @@ export default function SplitScreen() {
         return {
           ...person,
           share,
-          percent: totalMinor
-            ? (share / totalMinor) * 100
-            : 0,
+          percent: totalMinor ? (share / totalMinor) * 100 : 0,
         };
       });
     }
 
     const percents = people.map((person) =>
-      Math.max(0, Number(person.value) || 0)
+      Math.max(0, Number(person.value) || 0),
     );
 
-    const raw = percents.map(
-      (value) => (totalMinor * value) / 100
-    );
+    const raw = percents.map((value) => (totalMinor * value) / 100);
 
     const rounded = raw.map(Math.floor);
 
     const remaining =
-      totalMinor -
-      rounded.reduce((sum, value) => sum + value, 0);
+      totalMinor - rounded.reduce((sum, value) => sum + value, 0);
 
     const order = raw
       .map((value, index) => ({
@@ -441,14 +406,11 @@ export default function SplitScreen() {
     }));
   }, [people, mode, totalMinor]);
 
-  const allocated = computed.reduce(
-    (sum, person) => sum + person.share,
-    0
-  );
+  const allocated = computed.reduce((sum, person) => sum + person.share, 0);
 
   const percentTotal = people.reduce(
     (sum, person) => sum + (Number(person.value) || 0),
-    0
+    0,
   );
 
   const splitValuesValid =
@@ -463,16 +425,11 @@ export default function SplitScreen() {
     people.every((person) => person.name.trim()) &&
     people.length >= 2;
 
-  function update(
-    id: string,
-    patch: Partial<Person>
-  ) {
+  function update(id: string, patch: Partial<Person>) {
     setPeople((current) =>
       current.map((person) =>
-        person.id === id
-          ? { ...person, ...patch }
-          : person
-      )
+        person.id === id ? { ...person, ...patch } : person,
+      ),
     );
   }
 
@@ -480,7 +437,7 @@ export default function SplitScreen() {
     if (!valid) {
       Alert.alert(
         'Check the split',
-        'Make sure every person has a name and the shares add up to the full bill.'
+        'Make sure every person has a name and the shares add up to the full bill.',
       );
       return;
     }
@@ -506,29 +463,21 @@ export default function SplitScreen() {
 
       Alert.alert(
         'Split saved',
-        'Only your share has been added to your expenses.'
+        'Only your share has been added to your expenses.',
       );
     } catch (error) {
       Alert.alert(
         'Could not save this split',
-        error instanceof Error
-          ? error.message
-          : 'Please try again.'
+        error instanceof Error ? error.message : 'Please try again.',
       );
     } finally {
       setSaving(false);
     }
   }
 
-  async function shareImage(
-    data: ReceiptData,
-    participants: ReceiptPerson[]
-  ) {
+  async function shareImage(data: ReceiptData, participants: ReceiptPerson[]) {
     if (!receiptRef.current) {
-      Alert.alert(
-        'Receipt not ready',
-        'Please try again in a moment.'
-      );
+      Alert.alert('Receipt not ready', 'Please try again in a moment.');
       return;
     }
 
@@ -547,18 +496,14 @@ export default function SplitScreen() {
       const uri = await receiptRef.current.capture();
 
       if (!uri) {
-        throw new Error(
-          'Could not create the receipt image.'
-        );
+        throw new Error('Could not create the receipt image.');
       }
 
       // Check whether native sharing is available.
       const available = await Sharing.isAvailableAsync();
 
       if (!available) {
-        throw new Error(
-          'Sharing is not available on this device.'
-        );
+        throw new Error('Sharing is not available on this device.');
       }
 
       // Open Android's native share sheet with the PNG.
@@ -569,14 +514,9 @@ export default function SplitScreen() {
       });
     } catch (error) {
       const message =
-        error instanceof Error
-          ? error.message
-          : 'Please try again.';
+        error instanceof Error ? error.message : 'Please try again.';
 
-      Alert.alert(
-        'Could not share the split',
-        message
-      );
+      Alert.alert('Could not share the split', message);
     } finally {
       setShareOverride(null);
       setSharing(false);
@@ -585,10 +525,7 @@ export default function SplitScreen() {
 
   async function shareExisting(item: any) {
     try {
-      const participants = await getSplitPeople(
-        db,
-        item.id
-      );
+      const participants = await getSplitPeople(db, item.id);
 
       await shareImage(
         {
@@ -599,13 +536,10 @@ export default function SplitScreen() {
         participants.map((person) => ({
           name: person.name,
           share_minor: person.share_minor,
-        }))
+        })),
       );
     } catch {
-      Alert.alert(
-        'Could not load this split',
-        'Please try again.'
-      );
+      Alert.alert('Could not load this split', 'Please try again.');
     }
   }
 
@@ -619,7 +553,7 @@ export default function SplitScreen() {
       computed.map((person) => ({
         name: person.name,
         share_minor: person.share,
-      }))
+      })),
     );
   }
 
@@ -651,11 +585,7 @@ export default function SplitScreen() {
               backgroundColor: colors.surfaceAlt,
             }}
           >
-            <Ionicons
-              name="arrow-back"
-              size={21}
-              color={colors.text}
-            />
+            <Ionicons name="arrow-back" size={21} color={colors.text} />
           </Pressable>
 
           <View style={{ flex: 1 }}>
@@ -684,8 +614,8 @@ export default function SplitScreen() {
         </Row>
 
         <Copy>
-          Share a meal, trip or group purchase. Only your part
-          is counted as your expense.
+          Share a meal, trip or group purchase. Only your part is counted as
+          your expense.
         </Copy>
 
         <Card>
@@ -783,16 +713,12 @@ export default function SplitScreen() {
                       color: colors.text,
                     }}
                   >
-                    {person.id === 'self'
-                      ? 'Your share'
-                      : `Friend ${index}`}
+                    {person.id === 'self' ? 'Your share' : `Friend ${index}`}
                   </Text>
 
                   <TextInput
                     value={person.name}
-                    onChangeText={(value) =>
-                      update(person.id, { name: value })
-                    }
+                    onChangeText={(value) => update(person.id, { name: value })}
                     placeholder="Person's name"
                     placeholderTextColor={colors.muted}
                     editable={person.id !== 'self'}
@@ -809,20 +735,14 @@ export default function SplitScreen() {
                         color: colors.text,
                       }}
                     >
-                      {mode === 'amount'
-                        ? `Amount (${currency})`
-                        : 'Share (%)'}
+                      {mode === 'amount' ? `Amount (${currency})` : 'Share (%)'}
                     </Text>
 
                     <TextInput
                       value={person.value}
-                      onChangeText={(value) =>
-                        update(person.id, { value })
-                      }
+                      onChangeText={(value) => update(person.id, { value })}
                       keyboardType="decimal-pad"
-                      placeholder={
-                        mode === 'amount' ? '0.00' : '0'
-                      }
+                      placeholder={mode === 'amount' ? '0.00' : '0'}
                       placeholderTextColor={colors.muted}
                       style={fieldStyle}
                     />
@@ -834,9 +754,7 @@ export default function SplitScreen() {
                     accessibilityLabel={`Remove ${person.name}`}
                     onPress={() =>
                       setPeople((current) =>
-                        current.filter(
-                          (item) => item.id !== person.id
-                        )
+                        current.filter((item) => item.id !== person.id),
                       )
                     }
                     style={{ padding: 6 }}
@@ -857,10 +775,7 @@ export default function SplitScreen() {
                   color: colors.primary,
                 }}
               >
-                {formatMoney(
-                  computed[index]?.share ?? 0,
-                  currency
-                )}
+                {formatMoney(computed[index]?.share ?? 0, currency)}
                 {' · '}
                 {(computed[index]?.percent ?? 0).toFixed(1)}%
               </Text>
@@ -935,11 +850,7 @@ export default function SplitScreen() {
           />
 
           <Button
-            title={
-              sharing
-                ? 'Preparing image…'
-                : 'Share split as image'
-            }
+            title={sharing ? 'Preparing image…' : 'Share split as image'}
             secondary
             onPress={shareNew}
             disabled={!valid || sharing}
@@ -947,9 +858,8 @@ export default function SplitScreen() {
           />
 
           <Copy style={{ fontSize: 11 }}>
-            Your friends receive a designed receipt image.
-            The website and app download links are included
-            inside the receipt.
+            Your friends receive a designed receipt image. The website and app
+            download links are included inside the receipt.
           </Copy>
         </Card>
 
@@ -963,15 +873,10 @@ export default function SplitScreen() {
         </Heading>
 
         {history.length === 0 ? (
-          <Copy>
-            Your saved bill splits will appear here.
-          </Copy>
+          <Copy>Your saved bill splits will appear here.</Copy>
         ) : (
           history.map((item) => (
-            <Card
-              key={item.id}
-              style={{ padding: 14 }}
-            >
+            <Card key={item.id} style={{ padding: 14 }}>
               <Row>
                 <View style={{ flex: 1 }}>
                   <Text
@@ -985,9 +890,7 @@ export default function SplitScreen() {
 
                   <Copy style={{ marginBottom: 0 }}>
                     {item.people_count} people ·{' '}
-                    {new Date(
-                      item.created_at
-                    ).toLocaleDateString()}
+                    {new Date(item.created_at).toLocaleDateString()}
                   </Copy>
                 </View>
 
@@ -997,10 +900,7 @@ export default function SplitScreen() {
                     color: colors.text,
                   }}
                 >
-                  {formatMoney(
-                    item.total_minor,
-                    item.currency
-                  )}
+                  {formatMoney(item.total_minor, item.currency)}
                 </Text>
               </Row>
 
@@ -1013,11 +913,7 @@ export default function SplitScreen() {
                   gap: 6,
                 }}
               >
-                <Ionicons
-                  name="logo-whatsapp"
-                  size={18}
-                  color="#25A366"
-                />
+                <Ionicons name="logo-whatsapp" size={18} color="#25A366" />
 
                 <Text
                   style={{
@@ -1038,8 +934,8 @@ export default function SplitScreen() {
             fontSize: 11,
           }}
         >
-          Beta feature · Shared receipts include app
-          information and download links.
+          Beta feature · Shared receipts include app information and download
+          links.
         </Copy>
 
         <Heading
@@ -1051,9 +947,7 @@ export default function SplitScreen() {
           Share preview
         </Heading>
 
-        <Copy>
-          This is how the bill will look when you send it.
-        </Copy>
+        <Copy>This is how the bill will look when you send it.</Copy>
 
         <ViewShot
           ref={receiptRef}

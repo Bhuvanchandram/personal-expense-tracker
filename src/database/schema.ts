@@ -72,20 +72,42 @@ export async function migrate(db: SQLiteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_transactions_payment ON transactions(payment_method_id);
   `);
   // Additive migration: keep existing profiles and expense records intact.
-  const settingColumns = await db.getAllAsync<{name: string}>('PRAGMA table_info(settings)');
+  const settingColumns = await db.getAllAsync<{ name: string }>(
+    'PRAGMA table_info(settings)',
+  );
   if (!settingColumns.some((column) => column.name === 'profile_icon')) {
-    await db.execAsync("ALTER TABLE settings ADD COLUMN profile_icon TEXT NOT NULL DEFAULT 'person-circle'");
+    await db.execAsync(
+      "ALTER TABLE settings ADD COLUMN profile_icon TEXT NOT NULL DEFAULT 'person-circle'",
+    );
   }
 
   // Seed the common payment groups and familiar UPI apps. These are display labels only.
   const defaultPayments = [
-    ['upi','Google Pay','google-pay'], ['upi','PhonePe','phonepe'], ['upi','Paytm','paytm'], ['upi','BHIM','bhim'],
-    ['cash','Cash','cash'], ['debit_card','Debit Card','debit-card'], ['credit_card','Credit Card','credit-card']
+    ['upi', 'Google Pay', 'google-pay'],
+    ['upi', 'PhonePe', 'phonepe'],
+    ['upi', 'Paytm', 'paytm'],
+    ['upi', 'BHIM', 'bhim'],
+    ['cash', 'Cash', 'cash'],
+    ['debit_card', 'Debit Card', 'debit-card'],
+    ['credit_card', 'Credit Card', 'credit-card'],
   ];
   const paymentNow = new Date().toISOString();
   for (const [type, name, icon] of defaultPayments) {
-    const exists = await db.getFirstAsync<{id:string}>('SELECT id FROM payment_methods WHERE type=? AND display_name=? LIMIT 1', type, name);
-    if (!exists) await db.runAsync('INSERT INTO payment_methods(id,type,display_name,icon,created_at,updated_at) VALUES(?,?,?,?,?,?)', Crypto.randomUUID(), type, name, icon, paymentNow, paymentNow);
+    const exists = await db.getFirstAsync<{ id: string }>(
+      'SELECT id FROM payment_methods WHERE type=? AND display_name=? LIMIT 1',
+      type,
+      name,
+    );
+    if (!exists)
+      await db.runAsync(
+        'INSERT INTO payment_methods(id,type,display_name,icon,created_at,updated_at) VALUES(?,?,?,?,?,?)',
+        Crypto.randomUUID(),
+        type,
+        name,
+        icon,
+        paymentNow,
+        paymentNow,
+      );
   }
 
   // V4 additive tables: existing transactions and settings are never dropped.
@@ -113,7 +135,6 @@ export async function migrate(db: SQLiteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_split_people ON split_participants(split_id);
   `);
 
-
   // V6 / Orvyn Split 2.0: additive event ledger. All V5 tables and rows remain intact.
   await db.execAsync(`
     CREATE TABLE IF NOT EXISTS split_events (id TEXT PRIMARY KEY NOT NULL,title TEXT NOT NULL CHECK(length(trim(title)) > 0),currency TEXT NOT NULL DEFAULT 'INR',status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','completed','settled','archived')),starts_on TEXT,ends_on TEXT,notes TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,updated_at TEXT NOT NULL,completed_at TEXT,settled_at TEXT,archived_at TEXT);
@@ -133,19 +154,33 @@ export async function migrate(db: SQLiteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_split_event_receipt_expiry ON split_event_receipts(expires_at);
   `);
 
-  const count = await db.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM categories');
+  const count = await db.getFirstAsync<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM categories',
+  );
   if ((count?.n ?? 0) === 0) {
     const defaults = [
-      ['Food','restaurant'],['Groceries','cart'],['Travel','bus'],
-      ['Petrol','car'],['Shopping','bag'],['Rent','home'],
-      ['Bills','receipt'],['Health','heart'],['Entertainment','film'],
-      ['Education','book'],['Others','ellipsis-horizontal']
+      ['Food', 'restaurant'],
+      ['Groceries', 'cart'],
+      ['Travel', 'bus'],
+      ['Petrol', 'car'],
+      ['Shopping', 'bag'],
+      ['Rent', 'home'],
+      ['Bills', 'receipt'],
+      ['Health', 'heart'],
+      ['Entertainment', 'film'],
+      ['Education', 'book'],
+      ['Others', 'ellipsis-horizontal'],
     ];
     const now = new Date().toISOString();
     for (const [name, icon] of defaults) {
       await db.runAsync(
         'INSERT INTO categories(id,name,icon,is_default,created_at,updated_at) VALUES(?,?,?,?,?,?)',
-        Crypto.randomUUID(), name, icon, 1, now, now
+        Crypto.randomUUID(),
+        name,
+        icon,
+        1,
+        now,
+        now,
       );
     }
   }

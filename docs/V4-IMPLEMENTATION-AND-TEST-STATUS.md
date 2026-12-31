@@ -41,8 +41,8 @@ npx expo-doctor
 
 Then test on a physical Android phone, including V3 upgrade, split calculations, WhatsApp share sheet, Supabase signup/backup/restore, and an exported CSV before restore.
 
-
 ## V4.0.1 follow-up fixes
+
 - Expense payment selector now shows an explicit parent row for UPI and other payment groups, with sub-options below it. Brand marks are drawn locally and work offline. They are illustrative marks pending final review against each provider's official asset/brand-use guidance.
 - Split screen text fields, labels, headings, allocation summary and validation state now use the active theme palette.
 - Split sharing now captures a receipt preview as PNG and passes the image plus promotional caption to the native share sheet.
