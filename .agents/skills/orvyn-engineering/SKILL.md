@@ -100,7 +100,8 @@ A check is only "passed" if it was executed and its result was inspected. Distin
 
 - Use trunk-based development with short-lived branches.
 - Never commit directly to `main`.
-- PRs target `main`; squash merge only. For contributor-authored PRs, request repository-owner review from Bhuvanchandra M (`Bhuvanchandram`); he is the designated reviewer and approver. The PR author cannot approve their own PR. If the owner authors a PR, another authorized reviewer must approve it.
+- PRs target `main`; squash merge only. For contributor-authored PRs, request repository-owner review from Bhuvanchandra M (`Bhuvanchandram`); he is the designated reviewer and approver.
+- For owner-authored PRs, the owner may self-certify and merge without another person's approval when required CI checks pass. GitHub does not allow a PR author to submit a formal approving review on their own PR; use an owner/admin ruleset bypass or explicit exemption if branch protection requires approvals. Do not represent this as a formal self-approval review.
 - Keep commits focused and PRs reviewable.
 - Include summary, linked issue, tests run, risks, and migration notes in PR descriptions.
 - Never merge, release, deploy, or change production settings without explicit maintainer approval.
