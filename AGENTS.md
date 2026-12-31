@@ -32,7 +32,8 @@ This file is the repository entrypoint for AI coding agents. Read it before chan
 ## Git and review
 
 - Trunk-based development: `main` is the integration branch; use short-lived topic branches.
-- Pull requests target `main`; squash merge only. Require independent review and passing CI.
+- Pull requests target `main`; squash merge only. For contributor-authored PRs, the repository owner/maintainer Bhuvanchandra M (`Bhuvanchandram`) is the designated reviewer and should review and approve when satisfied; request his review where supported by CODEOWNERS.
+- PR authors must not approve their own PRs. If the repository owner authors a PR, a different authorized maintainer/reviewer must provide the independent approval. CI must pass.
 - Do not force-push or rewrite shared history. Do not merge a PR just because checks pass.
 - Link work to a GitHub issue where practical. Keep the PR description factual and include test evidence and data-migration/security implications.
 
