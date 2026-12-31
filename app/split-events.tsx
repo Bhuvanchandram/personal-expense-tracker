@@ -2,7 +2,7 @@ import {useCallback,useState} from 'react';
 import {Alert,Pressable,ScrollView,Text,TextInput,View} from 'react-native';
 import {useFocusEffect,router} from 'expo-router';
 import {useSQLiteContext} from 'expo-sqlite';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {Screen,Heading,Copy,Card,Button,Row} from '@/components/ui';
 import {getSettings} from '@/lib/db';
 import {createSplitEvent,listSplitEvents,type EventStatus} from '@/lib/split2-db';

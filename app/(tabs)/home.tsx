@@ -2,7 +2,7 @@ import {useCallback, useState} from 'react';
 import {ScrollView, Text, RefreshControl, Pressable, View, Alert} from 'react-native';
 import {useFocusEffect, router} from 'expo-router';
 import {useSQLiteContext} from 'expo-sqlite';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {Avatar, Card, Copy, Heading, Row, Screen, SectionTitle} from '@/components/ui';
 import {formatMoney} from '@/lib/types';
 import {listExpenses, totals, listQuickAdd, addExpense, getSettings} from '@/lib/db';

@@ -1,8 +1,8 @@
 import React from 'react';
 import {Pressable, Text, TextInput, View, StyleSheet, ViewStyle, TextStyle, StyleProp, ActivityIndicator} from 'react-native';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import Svg, {Path} from 'react-native-svg';
-import {siGooglepay,siPhonepe,siPaytm} from 'simple-icons';
+import {GOOGLE_PAY_MARK, PHONEPE_MARK, PAYTM_MARK} from '@/components/paymentMarks';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useAppTheme} from '@/theme/theme';
 
@@ -82,7 +82,7 @@ const paymentStyles: Record<string,{background:string;foreground:string}> = {
 export function PaymentMark({name, size=38}: {name:string;size?:number}) {
   const key=name.toLowerCase().trim();
   const item=paymentStyles[key] ?? {background:'#EAE8FF',foreground:'#5546E8'};
-  const icon=key==='google pay'?siGooglepay:key==='phonepe'?siPhonepe:key==='paytm'?siPaytm:null;
+  const icon=key==='google pay'?GOOGLE_PAY_MARK:key==='phonepe'?PHONEPE_MARK:key==='paytm'?PAYTM_MARK:null;
   const cardIcon = key.includes('debit') ? 'card-outline' : key.includes('credit') ? 'card' : key==='cash' ? 'cash-outline' : key==='upi' ? 'phone-portrait-outline' : null;
   return <View style={{width:size,height:size,borderRadius:size*0.25,backgroundColor:item.background,alignItems:'center',justifyContent:'center',borderWidth:1,borderColor:'#E5E7EB',overflow:'hidden'}}>
     {icon ? <Svg width={size*0.72} height={size*0.72} viewBox="0 0 24 24"><Path d={icon.path} fill={`#${icon.hex}`}/></Svg>

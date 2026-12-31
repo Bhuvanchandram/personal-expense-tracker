@@ -2,7 +2,7 @@ import {useMemo, useState} from 'react';
 import {ScrollView, Text, View, Pressable, Alert} from 'react-native';
 import {router} from 'expo-router';
 import {useSQLiteContext} from 'expo-sqlite';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {Avatar, Button, Card, Choice, Copy, Field, Heading, Row, Screen} from '@/components/ui';
 import {CURRENCIES} from '@/lib/types';
 import {updateSettings} from '@/lib/db';

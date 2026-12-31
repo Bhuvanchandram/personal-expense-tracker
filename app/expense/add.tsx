@@ -2,7 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ScrollView,Text,Alert,Pressable,View,TextInput} from 'react-native';
 import {router,useLocalSearchParams} from 'expo-router';
 import {useSQLiteContext} from 'expo-sqlite';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {DateTimePickerAndroid} from '@react-native-community/datetimepicker';
 import {Screen,Heading,Copy,Field,Button,Card,Row,PaymentMark} from '@/components/ui';
 import {addExpense,listCategories,listPayments,updateExpense,getSettings} from '@/lib/db';

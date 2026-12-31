@@ -7,8 +7,10 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
-# react-native-reanimated
--keep class com.swmansion.reanimated.** { *; }
+# React Native TurboModules / Expo reflection keep rules
 -keep class com.facebook.react.turbomodule.** { *; }
+-keep class expo.modules.** { *; }
+-keep class fr.greweb.reactnativeviewshot.** { *; }
+-keep class com.reactcommunity.rndatetimepicker.** { *; }
 
 # Add any project specific keep options here:
