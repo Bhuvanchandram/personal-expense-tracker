@@ -73,3 +73,12 @@ Use the repository's current scripts; do not assume a script exists without chec
 5. Earlier chat summaries.
 
 If the evidence conflicts or a task risks data loss, security, release integrity, or production impact, stop and clarify.
+
+## Code navigation and context loading
+
+- See [agent-code-map.md](agent-code-map.md) for a targeted route-to-file index and token-efficient inspection protocol.
+- Observed main-branch entry points include `app/_layout.tsx` (providers, migration startup and biometric gate), `app/index.tsx` (onboarding/home routing), `app/(tabs)/_layout.tsx` (tabs), and screens under `app/`.
+- Observed data/service paths include `src/lib/db.ts` (SQLite helpers), `src/lib/cloudSync.ts` (user-owned Supabase snapshot operations), `supabase/setup.sql` (backup table/RLS), `src/theme/theme.tsx` (theme), and `src/config.ts` (Orvyn identity constants). Verify exact paths on the active branch.
+- `docs/PROJECT_MASTER_HANDOFF.txt` is the detailed product specification. Load it only when requirements or architecture are in scope; do not include it by default for routine coding tasks.
+- The root README and V4 implementation note describe manual full-snapshot Supabase backup/restore, not continuous background sync. Restore replaces local data. Treat these as historical docs and verify the current implementation before modifying this behavior.
+- Important: the previously inspected `main` snapshot had some documentation that still used the generic product name while `src/config.ts` defined `Orvyn`. Resolve branding from the active source/config and current product-owner instruction, not by bulk-replacing strings.
