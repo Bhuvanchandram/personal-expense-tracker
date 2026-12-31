@@ -79,9 +79,11 @@ Repository administrators must configure a GitHub ruleset for `main` with:
 - Require branches to be up to date before merging (or use a merge queue if adopted later).
 - Restrict merge methods to squash.
 - Block force pushes and branch deletion.
-- Do not allow routine administrator bypass.
+- Configure the owner exception only to address the review requirement on owner-authored PRs. Do not use it to bypass required CI or security checks.
+- Do not allow general or routine administrator bypass of CI, security, or other merge requirements.
+- The only permitted check waiver is the narrowly scoped npm audit security-advisory exception described above; every other check must pass.
 
-The ruleset is a GitHub repository setting and is not activated merely by this document. Verify the actual ruleset in repository Settings before treating the branch as protected.
+The ruleset is a GitHub repository setting and is not activated merely by this document. Verify the actual ruleset in repository Settings before treating the branch as protected. GitHub's owner bypass capability is broader than a review-only exception in some configurations; administrators must ensure the effective settings do not permit bypassing CI/security checks. If GitHub cannot scope the bypass narrowly enough, use an independent reviewer for owner-authored PRs instead of a broad bypass.
 
 ## Releases
 
