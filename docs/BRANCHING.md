@@ -55,8 +55,15 @@ Every PR must:
 - Include tests or explain why tests are not applicable.
 - Disclose database/schema migrations and data-compatibility implications.
 - Pass all required CI checks.
-- Have at least one approval from an authorised reviewer who is not the PR author.
+- Have at least one approval from an authorised reviewer who is not the PR author, except for owner-authored PRs using the explicitly configured owner review exception.
 - Have all review conversations resolved before merge.
+- Pass every CI and security check, subject only to the narrowly scoped npm audit waiver below.
+
+### CI and security waiver
+
+Every check must pass before merge. The sole permitted exception is a temporary waiver of the `npm audit` check when that check fails exclusively because of an npm audit security advisory. The PR must identify the advisory, include a brief risk assessment, and link a remediation issue with a named owner and target date. The waiver does not mean the vulnerability is fixed.
+
+No other check may be skipped or waived. Typecheck, tests, lint, formatting, CodeQL, dependency review, build checks, and all other required checks must pass. Do not use an owner/admin bypass to get around these requirements.
 
 Use squash merging only. The resulting commit should follow Conventional Commits, for example:
 
@@ -65,7 +72,7 @@ Use squash merging only. The resulting commit should follow Conventional Commits
 - `docs(contributing): clarify fork workflow`
 - `chore(ci): pin action permissions`
 
-Do not merge your own PR without the required independent approval. Maintainers must not bypass required checks except through a documented emergency process; any emergency bypass must be recorded in the PR and followed by a corrective review.
+Contributor-authored PRs require independent approval. Owner-authored PRs may use the owner review exception described below, but this is not a formal self-approval. The owner exception must never be used to skip CI or security checks.
 
 ## Main branch protection
 
