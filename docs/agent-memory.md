@@ -35,7 +35,7 @@ Use the repository's current scripts; do not assume a script exists without chec
 ## Engineering and collaboration decisions
 
 - Branching: trunk-based; `main` is the integration branch, short-lived topic branches for work.
-- PRs target `main`; squash merge only. Bhuvanchandra M (`Bhuvanchandram`) is the repository owner and designated reviewer for contributor-authored PRs; request his review and approval before merge. The PR author must never approve their own PR. If the owner authors a PR, another authorized reviewer must approve it. CI must also pass.
+- PRs target `main`; squash merge only. Bhuvanchandra M (`Bhuvanchandram`) is the repository owner and designated reviewer/approver for contributor-authored PRs. For owner-authored PRs, the owner may self-certify and merge without another person's approval if required CI passes. GitHub does not permit a PR author to submit a formal approving review on their own PR; implement the owner exception through branch-protection/ruleset bypass or an explicit exemption, not a fictitious self-approval review.
 - Production release requires manual maintainer approval.
 - Never merge, release, deploy, or alter production settings without explicit approval.
 - Keep CI/DevOps changes free of paid services and unexpected billing. Prefer GitHub-hosted capabilities and open-source tooling, but verify current plan limits before enabling features.
