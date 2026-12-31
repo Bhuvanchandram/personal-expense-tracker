@@ -4,7 +4,7 @@ import {Stack} from 'expo-router';
 import {SQLiteProvider,useSQLiteContext} from 'expo-sqlite';
 import {StatusBar} from 'expo-status-bar';
 import * as LocalAuthentication from 'expo-local-authentication';
-import {Ionicons} from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import {SafeAreaProvider,useSafeAreaInsets} from 'react-native-safe-area-context';
 import {migrate} from '@/database/schema';
 import {ThemeProvider,useAppTheme} from '@/theme/theme';
