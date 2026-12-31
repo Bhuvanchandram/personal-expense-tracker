@@ -5,8 +5,9 @@ This file is the repository entrypoint for AI coding agents. Read it before chan
 ## Fast-start context
 
 1. Read [the agent memory](docs/agent-memory.md) for compact project context, decisions, and known risks.
-2. Read [the Orvyn engineering skill](.agents/skills/orvyn-engineering/SKILL.md) for the working method and task-specific verification.
-3. Inspect the current checkout before relying on remembered paths, versions, branch names, or implementation details. The memory is a navigation aid, not a substitute for source code.
+2. Read [the codebase map](docs/agent-code-map.md) to locate the smallest relevant code surface.
+3. Read [the Orvyn engineering skill](.agents/skills/orvyn-engineering/SKILL.md) for the working method and task-specific verification.
+4. Inspect the current checkout before relying on remembered paths, versions, branch names, or implementation details. The memory and map are navigation aids, not substitutes for source code.
 
 ## Non-negotiable workflow
 
