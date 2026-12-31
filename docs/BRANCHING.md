@@ -1,0 +1,92 @@
+# Branching and pull request policy
+
+This document defines the Git workflow for Orvyn contributors.
+
+## Decisions
+
+- Integration and production source branch: `main`.
+- Development model: trunk-based development with short-lived branches.
+- Merge method: squash merge only.
+- Production release: explicit maintainer approval after release checks.
+- Direct pushes to `main`: prohibited once repository rules are enabled.
+
+## Branch model
+
+All work is proposed against `main`. Do not create a permanent `develop` branch.
+
+Use short-lived branches with one of these prefixes:
+
+| Prefix | Use | Example |
+| --- | --- | --- |
+| `feat/` | New functionality | `feat/exact-split-validation` |
+| `fix/` | Bug fixes | `fix/biometric-navigation` |
+| `docs/` | Documentation | `docs/contributor-guide` |
+| `chore/` | Tooling and maintenance | `chore/ci-cache` |
+| `refactor/` | Internal restructuring | `refactor/ledger-service` |
+| `test/` | Test-only changes | `test/settlement-regressions` |
+| `security/` | Security work | `security/backup-validation` |
+| `hotfix/` | Urgent production fixes | `hotfix/1.0.1-login-crash` |
+| `release/` | Release preparation only | `release/1.1.0` |
+
+Branch names must be lowercase, descriptive, and hyphen-separated. Do not use personal names, spaces, or vague names such as `test`, `new`, `final`, or `latest`.
+
+## Contributor workflow
+
+1. Search existing issues and discussions before starting work.
+2. Open an issue for bugs or feature proposals where one does not already exist. For small documentation-only corrections, an issue is optional.
+3. Fork the repository if you are an external contributor.
+4. Create a short-lived branch from the latest `main` in your fork.
+5. Make a focused change. Avoid mixing unrelated work in one branch or PR.
+6. Run the required local checks described in [CONTRIBUTING.md](../CONTRIBUTING.md).
+7. Push the branch and open a pull request targeting `main`.
+8. Respond to review feedback and keep the PR up to date.
+9. After approval and required checks pass, a maintainer performs a squash merge.
+10. Delete the source branch after merge.
+
+Contributors do not need write access to the upstream repository. Do not ask for or use production signing credentials.
+
+## Pull request and merge policy
+
+Every PR must:
+
+- Explain the problem and proposed solution.
+- Link the related issue where applicable.
+- Describe user-visible impact and relevant risks.
+- Include tests or explain why tests are not applicable.
+- Disclose database/schema migrations and data-compatibility implications.
+- Pass all required CI checks.
+- Have at least one approval from an authorised reviewer who is not the PR author.
+- Have all review conversations resolved before merge.
+
+Use squash merging only. The resulting commit should follow Conventional Commits, for example:
+
+- `feat(split): validate exact allocations`
+- `fix(auth): handle unavailable biometrics safely`
+- `docs(contributing): clarify fork workflow`
+- `chore(ci): pin action permissions`
+
+Do not merge your own PR without the required independent approval. Maintainers must not bypass required checks except through a documented emergency process; any emergency bypass must be recorded in the PR and followed by a corrective review.
+
+## Main branch protection
+
+Repository administrators must configure a GitHub ruleset for `main` with:
+
+- Require a pull request before merging.
+- Require at least one approving review.
+- Dismiss stale approvals when new commits are pushed.
+- Require review conversations to be resolved.
+- Require the required CI status checks.
+- Require branches to be up to date before merging (or use a merge queue if adopted later).
+- Restrict merge methods to squash.
+- Block force pushes and branch deletion.
+- Do not allow routine administrator bypass.
+
+The ruleset is a GitHub repository setting and is not activated merely by this document. Verify the actual ruleset in repository Settings before treating the branch as protected.
+
+## Releases
+
+Only approved commits already reachable from `main` may be tagged for official releases. Release candidates and stable releases must follow the policy in [the release documentation](RELEASE.md) once that document is adopted. Creating a branch or tag does not itself authorise publication.
+
+## Historical branches
+
+Legacy branches are retained until their contents and any unique work have been reviewed. Do not force-update, rename, or delete historical branches as part of routine cleanup. New development must follow this policy and target `main`.
